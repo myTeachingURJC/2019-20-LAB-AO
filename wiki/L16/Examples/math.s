@@ -152,41 +152,32 @@ div_basic:
   #-------------------------------------------------
     .global div_basic
 
-    #-- Algoritmo basico: Restas sucesivas
-    #-- Caso 1: Si Dividendo < divisor, entonces
-    #--    el resultado es 0 y el resto = dividendo
-    blt a0, a1, div_basic_caso1
 
-    #-- Caso 2: Dividendo >= Divisor (caso normal)
-    #-- t0: Resultado parcial
-    li t0, 0
+   #-- t0: Resultado parcial
+   li  t0, 0
 
- div_basic_loop:
-    #-- Actualizar resultado parcial
-    addi t0, t0, 1
+   #-- Si Dividendo es menor que divisor, hemos terminado
+_div_basic_loop:
+	blt a0, a1, _div_basic_cont
 
-    #-- Actualizar dividendo
-    sub a0, a0, a1
-    
-    #-- Si dividendo >= divisor, repetir
-    bge a0, a1, div_basic_loop
+	#-- Actualizar dividendo: Dividento = Dividendo - divisor
+	sub a0, a0, a1
+	
+	#-- Incrementar resultado parcial
+	addi t0, t0, 1
+	
+	#-- Siguiente iteracion
+	j _div_basic_loop
 
-    #-- Resto = dividendo
-    mv a1, a0
+_div_basic_cont:
 
-    #-- Devolver resultado
-    mv a0, t0
+   # -- Resto esta en a0
+   # -- Devolver resto
+   mv a1, a0
 
-    j div_basic_end
+   # -- Devolver resultado
+   mv a0, t0
 
-
- div_basic_caso1:
-    #-- Resto = divisor
-    mv a1, a0
-    #-- Resultado = 0
-    li a0, 0
-
- div_basic_end:
     ret
 #------------------------------------
 
