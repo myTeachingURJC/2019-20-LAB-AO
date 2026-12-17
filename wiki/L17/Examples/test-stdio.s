@@ -21,6 +21,9 @@ buffer: .space MAX
 	#-----------------------------
 	jal unittest_sputs_char
 	jal unittest_sputs
+
+
+	
 	jal unittest_BCD_get_mask
 	jal unittest_BCD_get_digit_size
 	jal unittest_BCD_get_number_of_digits
