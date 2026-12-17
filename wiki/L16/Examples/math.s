@@ -1,6 +1,7 @@
 #----------------------------------------------------------
 #-- Math. Biblioteca matematica
 #----------------------------------------------------------
+   .include "stack.h"
 
 #----------- mul_basic(a,b) ----------
     .text
@@ -157,7 +158,7 @@ div_basic:
    li  t0, 0
 
    #-- Si Dividendo es menor que divisor, hemos terminado
-_div_basic_loop:
+ _div_basic_loop:
 	blt a0, a1, _div_basic_cont
 
 	#-- Actualizar dividendo: Dividento = Dividendo - divisor
@@ -169,7 +170,7 @@ _div_basic_loop:
 	#-- Siguiente iteracion
 	j _div_basic_loop
 
-_div_basic_cont:
+ _div_basic_cont:
 
    # -- Resto esta en a0
    # -- Devolver resto
@@ -196,66 +197,58 @@ _div:
  #--   -a0 (a): Resultado
  #--   -a1 (b): Resto
  #----------------------------------------------------
-    .global _div
+   .global _div
 
-    #-- Paso 1: Inicialización: Resto = 0
-    #-- t1 = resto = 0
-    li t1, 0
+   # -- Guardar en la pila todos los registros estaticos usados
+   STACK32
+   STACK32_PUSH4(s0, s1, s2, s3)
 
-    #-- t0 = cociente = dividendo
-    mv t0, a0
+   #-- 1. Inicialización: R1=0, R0=Dividendo, i=n
+   #    s0 = R0, s1 = R1, s2 = divisor, s3=i
+   li s1, 0   #-- R1=0
+   mv s0, a0  #-- R0= dividendo
+   mv s2, a1  #-- Divisor
+   li s3, 32  #-- s3: Contador i=32
 
-    #-- t2: Contador = 32
-    li t2, 32
-
-    #-- Bucle principal
+   #-- Bucle principal
  _div_loop:
-    
-    #---------- Desplazar (t1, t0) (Resto, Cociente) un bit a la izquierda
-    #-- t4 = bit de mayor peso de t0
-    lui t3, 0x80000
-    and t4, t0, t3
-    srli t4, t4, 31
 
-    #-- t1 << 1
-    slli t1, t1, 1
+   #-- 2. Desplazar a la izquierda: R1🡐R0🡐0
+   mv a0, s0
+   mv a1, s1
+   li a2, 0
+   jal shift_left1_64
+   mv s0, a0
+   mv s1, a1
 
-    #-- Añador bit saliente de t0
-    or t1, t1, t4
+   #-- 3. Si R1 < divisor, saltar al paso 6
+   bltu s1, s2, _div_next
 
-    #-- t0 << 0
-    slli t0, t0, 1
+   #-- 4. R1 = R1 - divisor
+   sub s1, s1, s2
 
-    #---- Resto >= Divisor?
-    bge t1, a1, _div_caso1
-
-    #-- Caso 2: Resto < Divisor
-    #-- Poner bit menos significativo de t0 a 0
-    andi t0, t0, -2
-
-    #-- siguiente
-    j _div_next
-
- _div_caso1:
-    #-- Resto >= Divisor
-    #-- Resto = resto - Divisor
-    sub t1, t1, a1
-
-    #-- Poner bit menos significativo de t0 a 1
-    ori t0, t0, 1
-
+   #-- 5. Poner bit de menor peso de R0 a 1
+   ori s0, s0, 1
+  
  _div_next:
 
-    #-- Decrementar contador
-    addi t2, t2, -1
+   #-- 6. Decrementar i en 1
+   addi s3, s3, -1
+   
+   #-- 7. Si i > 0 saltar al punto 2
+   bgt s3, zero, _div_loop
 
-    #-- Si contador > 0 repetir
-    bgt t2, zero, _div_loop
+   #-- 8. R0 contiene el resultado final (cociente)
+   mv a0, s0
 
-    #-- Devolver el resultado:
-    mv a0, t0  #-- Cociente
-    mv a1, t1  #-- Resto
-    ret
+   #-- 9. R1 contiene el resto
+   mv a1, s1
+
+   #-- Recuperar registros estaticos de la pila
+   STACK32_POP4(s0, s1, s2, s3)
+   UNSTACK32
+
+   ret
 #------------------------------------
 
 #----------- shift_left1_64(r0, r1, bit) ----------
