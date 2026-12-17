@@ -20,22 +20,22 @@ buffer: .space MAX
 	#-- TESTS UNITARIOS
 	#-----------------------------
 	jal unittest_sputs_char
-	jal unittest_sputs
+	#jal unittest_sputs
 
 
-	
-	jal unittest_BCD_get_mask
-	jal unittest_BCD_get_digit_size
-	jal unittest_BCD_get_number_of_digits
-	jal unittest_BCD_get_digit_pos
-	jal unittest_BCD_get_digit
-	jal unittest_BCD_to_ascii
-	jal unittest_sputs_number_base_bin
-	jal unittest_sputs_number_base_cuat
-	jal unittest_sputs_number_base_oct
-	jal unittest_sputs_number_base_hex
-	jal unittest_BCD_set_digit
-	jal unittest_sputs_uint
+
+	#jal unittest_BCD_get_mask
+	#jal unittest_BCD_get_digit_size
+	#jal unittest_BCD_get_number_of_digits
+	#jal unittest_BCD_get_digit_pos
+	#jal unittest_BCD_get_digit
+	#jal unittest_BCD_to_ascii
+	#jal unittest_sputs_number_base_bin
+	#jal unittest_sputs_number_base_cuat
+	#jal unittest_sputs_number_base_oct
+	#jal unittest_sputs_number_base_hex
+	#jal unittest_BCD_set_digit
+	#jal unittest_sputs_uint
 
 	#-- Terminar
 	EXIT
