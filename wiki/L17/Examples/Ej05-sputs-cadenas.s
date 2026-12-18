@@ -1,5 +1,5 @@
-#-- Ejemplo de prueba de la funcion sputs()
-#-- Concatenacion de cadenas
+#-- Ejemplo de prueba de la funcion BCD_to_ascii(dig)
+#-- Impresion de la tabla de conversion BCD-ASCII
  
 	.include "so.h"
 	.include "stdio.h"

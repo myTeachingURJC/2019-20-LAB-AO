@@ -19,8 +19,8 @@ buffer: .space MAX
 	#-----------------------------
 	#-- TESTS UNITARIOS
 	#-----------------------------
-	jal unittest_sputs_char
-	#jal unittest_sputs
+	#jal unittest_sputs_char
+	jal unittest_sputs
 
 
 
@@ -102,7 +102,7 @@ unittest_sputs:
 	SPUTSI(buffer, "A")
 	SPUTSI("B")
 	ASSERT_STR_EQUAL(buffer, "AB")
-
+	
 	#-- Concatenar dos cadenas
 	TEST_NAME("5")
 	SPUTSI(buffer, "Test1-")
@@ -299,45 +299,6 @@ unittest_BCD_get_number_of_digits:
 	TEST_NAME("16")
 	BCD_GET_NUMBER_OF_DIGITS(32, 4)
 	ASSERT_EQUAL(a0, 8)
-
-	UNSTACK16
-#-----------------------------
-
-#-----------------------------
-unittest_BCD_to_ascii:
-	STACK16
-
-	TEST_TITTLE("----- BCD_to_ASCII()--------\n")
-
-	#-- BCD_to_ASCII(0) = '0'
-	TEST_NAME("1")
-	BCD_TO_ASCII(0)
-	ASSERT_EQUAL(a0, '0')
-
-	#-- BCD_to_ASCII(1) = '1'
-	TEST_NAME("2")
-	BCD_TO_ASCII(1)
-	ASSERT_EQUAL(a0, '1')
-
-	#-- BCD_to_ASCII(9) = '9'
-	TEST_NAME("3")
-	BCD_TO_ASCII(9)
-	ASSERT_EQUAL(a0, '9')
-
-	#-- BCD_to_ASCII(10) = 'A'
-	TEST_NAME("4")
-	BCD_TO_ASCII(10)
-	ASSERT_EQUAL(a0, 'A')
-
-	#-- BCD_to_ASCII(11) = 'B'
-	TEST_NAME("5")
-	BCD_TO_ASCII(11)
-	ASSERT_EQUAL(a0, 'B')	
-
-	#-- BCD_to_ASCII(15) = 'F'
-	TEST_NAME("6")
-	BCD_TO_ASCII(15)
-	ASSERT_EQUAL(a0, 'F')
 
 	UNSTACK16
 #-----------------------------

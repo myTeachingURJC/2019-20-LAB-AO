@@ -79,11 +79,6 @@ msg: .string %str
   jal BCD_get_number_of_digits
 .end_macro  
 
-#------------------------ BCD_to_ASCII(dig) ------------
-.macro BCD_TO_ASCII(%dig)
-  li a0, %dig
-  jal BCD_to_ascii
-.end_macro
 
 #------------ BCD_GET_DIGIT_POS(ndig, size) -------------------
 .macro BCD_GET_DIGIT_POS(%ndig, %size)
