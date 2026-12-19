@@ -21,7 +21,8 @@ buffer_str: .space MAX
     #-- TESTS UNITARIOS
     #-------------------------
     #jal unittest_BCD_to_ascii
-	jal unittest_unpackedBCD_to_string
+	#jal unittest_unpackedBCD_to_string
+	jal unittest_unpackedBCD_skip_leading_0s
 
 
     #-- Terminar
@@ -77,19 +78,18 @@ unittest_BCD_to_ascii:
 	UNSTACK16
 #-----------------------------
 
-
 #-----------------------------
 unittest_unpackedBCD_to_string:
 
     #-- Numeros BCD desempaquetados de prueba
 	.data
-bcd1:  .byte 0, UNPACKED_BCD_END
-bcd2:  .byte 2, 0, 2, 6, UNPACKED_BCD_END
-bcd3:  .byte 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+ bcd1:  .byte 0, UNPACKED_BCD_END
+ bcd2:  .byte 2, 0, 2, 6, UNPACKED_BCD_END
+ bcd3:  .byte 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
              0xA, 0xB, 0xC, 0xD, 0xE, 0xF, UNPACKED_BCD_END
-bcd4:  .byte 0xC, 0xA, 0xF, 0xE, UNPACKED_BCD_END
-bcd5:  .byte 1, 0, 1, 0, 1, 0, 1, 0, UNPACKED_BCD_END
-bcd6:  .byte 0, 0, 4, 0, 0, 0, 0, 0, UNPACKED_BCD_END
+ bcd4:  .byte 0xC, 0xA, 0xF, 0xE, UNPACKED_BCD_END
+ bcd5:  .byte 1, 0, 1, 0, 1, 0, 1, 0, UNPACKED_BCD_END
+ bcd6:  .byte 0, 0, 4, 0, 0, 0, 0, 0, UNPACKED_BCD_END
 
 	.text
 
@@ -128,6 +128,72 @@ bcd6:  .byte 0, 0, 4, 0, 0, 0, 0, 0, UNPACKED_BCD_END
 	UNPACKEDBCD_TO_STRING(buffer_str, bcd6) 
 	ASSERT_STR_EQUAL(buffer_str, "00400000")
 	
+
+	UNSTACK16
+#-----------------------------
+
+#-----------------------------
+unittest_unpackedBCD_skip_leading_0s:
+
+    #-- Numeros BCD desempaquetados de prueba
+	.data
+ bcd7:  .byte 0, UNPACKED_BCD_END
+ bcd8:  .byte 0, 0, 0, 0, UNPACKED_BCD_END
+ bcd9:  .byte 8, UNPACKED_BCD_END
+ bcd10: .byte 0, 8, UNPACKED_BCD_END
+ bcd11: .byte 0, 0, 0, 0, 8, UNPACKED_BCD_END
+ bcd12: .byte 0, 0, 0, 0xC, 0xA, 0xF, 0xE, UNPACKED_BCD_END
+
+	.text
+
+	STACK16
+
+	TEST_TITTLE("----- unpackedBCD_skip_leading_0s()--------\n")
+
+	#----- Casos especiales: Comprobar que se detecta el numero BCD 0
+	#-- unpackedBCD_skip_leading_0s([0]) = "0"
+	TEST_NAME("1")
+	UNPACKEDBCD_SKIP_LEADING_0S(bcd7)
+    mv a1, a0
+	UNPACKEDBCD_TO_STRING(buffer_str) 
+	ASSERT_STR_EQUAL(buffer_str, "0")
+
+	#-- unpackedBCD_skip_leading_0s([0,0,0,0]) = "0"
+	TEST_NAME("2")
+	UNPACKEDBCD_SKIP_LEADING_0S(bcd8)
+    mv a1, a0
+	UNPACKEDBCD_TO_STRING(buffer_str) 
+	ASSERT_STR_EQUAL(buffer_str, "0")
+
+    #----- Casos normales
+	#-- unpackedBCD_skip_leading_0s([8]) = "8"
+	TEST_NAME("3")
+	UNPACKEDBCD_SKIP_LEADING_0S(bcd9)
+    mv a1, a0
+	UNPACKEDBCD_TO_STRING(buffer_str) 
+	ASSERT_STR_EQUAL(buffer_str, "8")
+
+	#-- unpackedBCD_skip_leading_0s([0, 8]) = "8"
+	TEST_NAME("4")
+	UNPACKEDBCD_SKIP_LEADING_0S(bcd10)
+    mv a1, a0
+	UNPACKEDBCD_TO_STRING(buffer_str) 
+	ASSERT_STR_EQUAL(buffer_str, "8")
+
+	#-- unpackedBCD_skip_leading_0s([0,0,0,0,8]) = "8"
+	TEST_NAME("5")
+	UNPACKEDBCD_SKIP_LEADING_0S(bcd11)
+    mv a1, a0
+	UNPACKEDBCD_TO_STRING(buffer_str) 
+	ASSERT_STR_EQUAL(buffer_str, "8")
+
+	#-- unpackedBCD_skip_leading_0s([0,0,0,0xC, 0xA, 0xF, 0xE]) = "CAFE"
+	TEST_NAME("6")
+	UNPACKEDBCD_SKIP_LEADING_0S(bcd12)
+    mv a1, a0
+	UNPACKEDBCD_TO_STRING(buffer_str) 
+	ASSERT_STR_EQUAL(buffer_str, "CAFE")
+
 
 	UNSTACK16
 #-----------------------------

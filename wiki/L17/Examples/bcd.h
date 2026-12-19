@@ -19,3 +19,14 @@
 	la a1, %buffer_bcd
 	jal unpackedBCD_to_string
 .end_macro
+
+.macro UNPACKEDBCD_TO_STRING(%buffer_str)
+  la a0, %buffer_str
+	jal unpackedBCD_to_string
+.end_macro
+
+#------------------------ UNPACKEDBCD_SKIP_LEADING_0S() -----
+.macro UNPACKEDBCD_SKIP_LEADING_0S(%buffer_bcd)
+  la a0, %buffer_bcd
+  jal unpackedBCD_skip_leading_0s
+.end_macro
