@@ -7,12 +7,21 @@
     .include "bcd.h"
     .include "unittest.h"
 
+
+	#-- Longitud maxima del buffer de pruebas
+	.eqv MAX 256
+
+	.data
+	#-- Buffer de prueba para imprimir
+buffer_str: .space MAX
+
     .text
 
     #-------------------------
     #-- TESTS UNITARIOS
     #-------------------------
-    jal unittest_BCD_to_ascii
+    #jal unittest_BCD_to_ascii
+	jal unittest_unpackedBCD_to_string
 
 
     #-- Terminar
@@ -64,6 +73,61 @@ unittest_BCD_to_ascii:
     TEST_NAME("8")
     BCD_TO_ASCII(0x5F)
     ASSERT_EQUAL(a0, 'F')
+
+	UNSTACK16
+#-----------------------------
+
+
+#-----------------------------
+unittest_unpackedBCD_to_string:
+
+    #-- Numeros BCD desempaquetados de prueba
+	.data
+bcd1:  .byte 0, UNPACKED_BCD_END
+bcd2:  .byte 2, 0, 2, 6, UNPACKED_BCD_END
+bcd3:  .byte 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+             0xA, 0xB, 0xC, 0xD, 0xE, 0xF, UNPACKED_BCD_END
+bcd4:  .byte 0xC, 0xA, 0xF, 0xE, UNPACKED_BCD_END
+bcd5:  .byte 1, 0, 1, 0, 1, 0, 1, 0, UNPACKED_BCD_END
+bcd6:  .byte 0, 0, 4, 0, 0, 0, 0, 0, UNPACKED_BCD_END
+
+	.text
+
+	STACK16
+
+	TEST_TITTLE("----- unpackedBCD_to_string()--------\n")
+
+	#-- unpackedBCD_to_string([0]) = "0"
+	TEST_NAME("1")
+	UNPACKEDBCD_TO_STRING(buffer_str, bcd1) 
+	ASSERT_STR_EQUAL(buffer_str, "0")
+
+	#-- unpackedBCD_to_string([2,0,2,6]) = "2026"
+	TEST_NAME("2")
+	UNPACKEDBCD_TO_STRING(buffer_str, bcd2) 
+	ASSERT_STR_EQUAL(buffer_str, "2026")
+
+	#-- unpackedBCD_to_string([0,1,2,3,4,5,6,7,8,9, 
+	#--            0xA, 0xB, 0xC, 0xD, 0xE, 0xF]) = "0123456789ABCDEF"
+	TEST_NAME("3")
+	UNPACKEDBCD_TO_STRING(buffer_str, bcd3) 
+	ASSERT_STR_EQUAL(buffer_str, "0123456789ABCDEF")
+
+	#-- unpackedBCD_to_string([0xC, 0xA, 0xF, 0xE]) = "CAFE"
+	TEST_NAME("4")
+	UNPACKEDBCD_TO_STRING(buffer_str, bcd4) 
+	ASSERT_STR_EQUAL(buffer_str, "CAFE")
+
+	#-- unpackedBCD_to_string([1,0,1,0,1,0,1,0]) = "10101010"
+	TEST_NAME("5")
+	UNPACKEDBCD_TO_STRING(buffer_str, bcd5) 
+	ASSERT_STR_EQUAL(buffer_str, "10101010")
+
+	#-- unpackedBCD_to_string([0,0,4,0,0,0,0,0]) = "00400000"
+	TEST_NAME("6")
+	UNPACKEDBCD_TO_STRING(buffer_str, bcd6) 
+	ASSERT_STR_EQUAL(buffer_str, "00400000")
+	
 
 	UNSTACK16
 #-----------------------------

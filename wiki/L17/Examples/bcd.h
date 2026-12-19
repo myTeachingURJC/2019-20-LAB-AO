@@ -3,8 +3,19 @@
 #-- LA BIBLIOTECA BCD
 #---------------------------------
 
+    # -- Byte de terminacion para los numeros BCD desempaquetados
+	.eqv UNPACKED_BCD_END 0x10
+
+
 #------------------------ BCD_to_ASCII(dig) ------------
 .macro BCD_TO_ASCII(%dig)
   li a0, %dig
   jal BCD_to_ascii
+.end_macro
+
+#------------------------ UNPACKEDBCD_TO_STRING() -------
+.macro UNPACKEDBCD_TO_STRING(%buffer_str, %buffer_bcd)
+  la a0, %buffer_str
+	la a1, %buffer_bcd
+	jal unpackedBCD_to_string
 .end_macro

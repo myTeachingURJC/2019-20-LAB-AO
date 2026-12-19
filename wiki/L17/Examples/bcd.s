@@ -2,6 +2,18 @@
 #-- MODULO BCD: Funciones para trabajar con números en BCD
 #------------------------------------------------------------
 
+	.include "stack.h"
+	.include "bcd.h"
+
+	# -- Tamaño maximo del buffer para almacenar numeros BCD desempaquetados
+	# --- 32 bytes + 1 adicional para el terminador
+	.eqv MAX_BCD 33
+
+	.data
+buffer_bcd:  .space MAX_BCD
+
+	.text
+
 #------------ BCD_to_ascii(dig) --------------------------------------
 BCD_to_ascii:
 	#-----------------------------------------------------------------------
@@ -43,10 +55,66 @@ BCD_to_ascii:
 
 #--------------------------------------------------------------------
 
-
-
-
-
+#------------ unpackedBCD_to_string(buffer_str, buffer_bcd) ----------
+unpackedBCD_to_string:
+	#-----------------------------------------------------------------------
+	#-- unpackedBCD_to_string(buffer_str, buffer_bcd)
+	#--
+	#-- ENTRADA:
+	#--   -a0 (buffer_str): Puntero al buffer donde escribir el numero
+	#--                     como una cadena de caracteres
+	#--   -a1 (buffer_str): Puntero al buffer donde se encuentra el BCD
+	#--                     desempaquetado escribir el numero
+    #--                     como una cadena de caracteres
+	#-- SALIDAS: 
+	#--   -a0: Puntero al final de la cadena
+	#--        Esto permite encadenar varias llamadas a la funcion para
+	#--        imprimir en la cadena BCDs concatenados
+	#------------------------------------------------------------------------
+    .global unpackedBCD_to_string
+    
+    	STACK16
+	PUSH2(s0, s1)
+	
+	#-- s0: Puntero a buffer de la cadena
+	mv s0, a0
+	
+	#-- s1: Puntero a buffer_bcd
+	mv s1, a1
+	
+ unpackedBCD_to_string_loop:
+	#-- Leer digito BCD desempaquetado
+	lb t1, 0(s1)
+	
+	#-- Comprobar si se ha llegado al final
+	li t2, UNPACKED_BCD_END
+	beq t1, t2, unpackedBCD_to_string_end
+	
+	#-- Convertir digito BCD desempaquetado a ascii
+	mv a0, t1
+	jal BCD_to_ascii
+	
+	#-- Guardarlo en la cadena
+	sb a0, 0(s0)
+	
+	#-- Apuntar a las siguientes posiciones
+	addi s0, s0, 1
+	addi s1, s1, 1
+	
+	#-- Repetir
+	j unpackedBCD_to_string_loop
+	
+	
+ unpackedBCD_to_string_end:
+	#-- Escribir el terminador de la cadena
+	sb zero, 0(s0)
+	
+	#-- Devolver la direccion de terminacion de la cadena
+	mv a0, s0
+		
+	POP2(s0, s1)
+	UNSTACK16
+	ret
 
 
 #------------------------------------------------------
