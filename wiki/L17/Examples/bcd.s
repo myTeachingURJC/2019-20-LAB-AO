@@ -117,5 +117,51 @@ unpackedBCD_to_string:
 	ret
 
 
+unpackedBCD_skip_leading_0s:
+    #--------------------------------------------------
+    #-- unpackedBCD_skip_leading_0s(buffer_bcd)
+    #--
+    #-- ENTRADAS:
+    #--   -a0: Puntero al numero BCD desempaquetado
+    #-- SALIDAS:
+    #--   -a0: Puntero al primer digito distinto a 0
+    #--    (salvo si el numero entero es 0, en cuyo
+    #--     caso se apunta al último 0)
+    #--------------------------------------------------
+    .global unpackedBCD_skip_leading_0s
+	
+	#-- Bucle principal
+ unpackedBCD_skip_leading_0s_loop:
+	
+	#-- Leer digito bcd
+	lb t0, 0(a0)
+
+	#-- Si digito es distinto de 0, terminar
+	bne t0, zero, unpackedBCD_skip_leading_0s_next
+	
+	#-- El digito es 0, incrementar puntero
+	addi a0, a0, 1
+	
+	#-- Repetir
+	j unpackedBCD_skip_leading_0s_loop
+	
+  unpackedBCD_skip_leading_0s_next:
+  
+    #-- Si el caracter actual es UNPACKED_BCD_END significa
+    #-- que el numero es 0, y por tanto hay que decrementar a0 
+    #-- para apuntar al digito 0 anterior
+    li t1, UNPACKED_BCD_END
+    bne t0, t1, unpackedBCD_skip_leading_0s_end
+    
+    #-- Todos los digitos son 0s
+    addi a0, a0, -1
+  
+  
+  unpackedBCD_skip_leading_0s_end:
+  	#-- Devolver el puntero actualizado en a0
+	ret
+	
+	
+
 #------------------------------------------------------
 #-- Funciones anteriores, pendientes de clasificar 
