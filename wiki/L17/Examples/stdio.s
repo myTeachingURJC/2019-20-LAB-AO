@@ -1,5 +1,12 @@
 	.include "stack.h"
+    .include "bcd.h"
 
+	.data
+
+	#-- Buffer para numero bcd desempaquetado
+buffer_bcd: .space MAX_BCD_BUFFER	
+
+	.text
 
 #------------ puts(cad) --------------------------------------
 puts:
@@ -120,6 +127,66 @@ sputs:
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
+
+	#-----------------------------------------------------------------------
+	#-- sputs_u32(buffer_str, num): Imprimir un numero entero sin signo de
+	#--     32 bits en un buffer, usando digitos decimales
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Buffer donde imprimir la cadena
+	#--   -a1: Numero entero sin signo
+	#--
+	#-- SALIDAS: 
+	#--   -a0: Puntero al final de la cadena
+	#-----------------------------------------------------------------------
+	.global sputs_u32
+sputs_u32:
+
+	STACK16
+
+	#-- s0: Puntero al buffer
+	mv s0, a0
+	
+	#-- t0: Numero entero a imprimir
+	mv t0, a1
+
+	#------------- Convertir numero a BCD (decimal)
+	la a0, buffer_bcd
+	
+	#-- Tamaño en digitos bcd: 10
+	#-- Un numero entero de 32 bits en base decimal tiene como
+	#-- maximo 10 digitos
+	li a1, U32_MAX_DIGITS    #-- Tamaño en digitos bcd
+	mv a2, t0                #-- Numero a convertir
+	li a3, BASE_DECIMAL      #-- Base
+	jal u32_to_unpackedBCD
+
+	#------- Eliminar los 0s iniciales
+	#--- En el sistema decimal, por defecto, NUNCA ponemos los 0s
+	#--- a la izquierda
+	#-- Eliminar los 0s izquierdos
+	la a0, buffer_bcd
+	jal unpackedBCD_skip_leading_0s
+	#-- a0: apunta al numero BCD sin 0s iniciales
+	
+
+	# -------- Convertir BCD a cadena
+	mv a1, a0          #-- Buffer bcd
+	mv a0, s0          #-- Buffer str
+	jal unpackedBCD_to_string
+	#-- a0: Puntero al final de la cadena
+
+	UNSTACK16
+	ret
+
+	
+
+
+
+
+
+
+
 
 #------------ BCD_get_mask(size) ------------------------------------
 BCD_get_mask:

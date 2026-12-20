@@ -4,10 +4,19 @@
 #---------------------------------
 
   # -- Byte de terminacion para los numeros BCD desempaquetados
-	.eqv UNPACKED_BCD_END 0x10
+  .eqv UNPACKED_BCD_END 0x10
 
   #-- Tamaño maximo del buffer BCD 
   .eqv MAX_BCD_BUFFER 33
+
+  #-- Constantes relacionadas con la base
+  .eqv BASE_DECIMAL 10
+  
+  #-- Constantes relacionadas con el numero maximo de digitos
+  #-------- Sistema decimal
+  #-- Numero maximo de digitos decimales para representar
+  #-- un numero de 32 bits
+  .eqv U32_MAX_DIGITS  10
 
 #------------------------ BCD_to_ASCII(dig) ------------
 .macro BCD_TO_ASCII(%dig)
