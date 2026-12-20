@@ -20,9 +20,9 @@ buffer_str: .space MAX
     #-------------------------
     #-- TESTS UNITARIOS
     #-------------------------
-    #jal unittest_BCD_to_ascii
+    jal unittest_BCD_to_ascii
 	#jal unittest_unpackedBCD_to_string
-	jal unittest_unpackedBCD_skip_leading_0s
+	#jal unittest_unpackedBCD_skip_leading_0s
 
 
     #-- Terminar

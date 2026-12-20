@@ -3,9 +3,11 @@
 #-- LA BIBLIOTECA BCD
 #---------------------------------
 
-    # -- Byte de terminacion para los numeros BCD desempaquetados
+  # -- Byte de terminacion para los numeros BCD desempaquetados
 	.eqv UNPACKED_BCD_END 0x10
 
+  #-- Tamaño maximo del buffer BCD 
+  .eqv MAX_BCD_BUFFER 33
 
 #------------------------ BCD_to_ASCII(dig) ------------
 .macro BCD_TO_ASCII(%dig)
