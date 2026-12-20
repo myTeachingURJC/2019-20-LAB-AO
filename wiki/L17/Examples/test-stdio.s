@@ -22,7 +22,9 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_sputs
 	#jal unittest_sputs_u32
 	#jal unittest_sputs_hex32
-	jal unittest_sputs_hex16
+	#jal unittest_sputs_hex16
+	#jal unittest_sputs_hex8
+	jal unittest_sputs_hex4
 
 
 
@@ -251,6 +253,79 @@ unittest_sputs_hex16:
 	UNSTACK16
 	ret
 #-----------------------
+
+#----------------------
+unittest_sputs_hex8:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_hex8()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_hex8()--------\n")
+
+	#----------  TEST sputs_hex8(0) = "00"
+	TEST_NAME("1")
+	SPUTS_HEX8I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "00")
+
+	#----------  TEST sputs_hex8(1) = "01"
+	TEST_NAME("2")
+	SPUTS_HEX8I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "01")
+
+	#----------  TEST sputs_hex8(0xDA) = "DA"
+	TEST_NAME("3")
+	SPUTS_HEX8I(buffer, 0xDA)
+	ASSERT_STR_EQUAL(buffer, "DA")
+
+	#----------  TEST sputs_hex8(0xCAFE) = "FE"
+	TEST_NAME("4")
+	SPUTS_HEX8I(buffer, 0xFE)
+	ASSERT_STR_EQUAL(buffer, "FE")
+
+	#----------  TEST sputs_hex8(0xDABA) = "BA"
+	TEST_NAME("5")
+	SPUTS_HEX8I(buffer, 0xDABA)
+	ASSERT_STR_EQUAL(buffer, "BA")
+
+	UNSTACK16
+	ret
+#-----------------------
+
+#----------------------
+unittest_sputs_hex4:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_hex4()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_hex4()--------\n")
+
+	#----------  TEST sputs_hex4(0) = "0"
+	TEST_NAME("1")
+	SPUTS_HEX4I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "0")
+
+	#----------  TEST sputs_hex8(1) = "1"
+	TEST_NAME("2")
+	SPUTS_HEX4I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "1")
+
+	#----------  TEST sputs_hex8(0xDA) = "FA"
+	TEST_NAME("3")
+	SPUTS_HEX4I(buffer, 0xFA)
+	ASSERT_STR_EQUAL(buffer, "A")
+
+	#----------  TEST sputs_hex8(0xCAFE) = "E"
+	TEST_NAME("4")
+	SPUTS_HEX4I(buffer, 0xCAFE)
+	ASSERT_STR_EQUAL(buffer, "E")
+
+	UNSTACK16
+	ret
+#-----------------------
+
+
 
 
 #------------- Pruebas antiguas

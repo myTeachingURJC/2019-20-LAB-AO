@@ -251,7 +251,7 @@ sputs_hex16:
 	#------------- Convertir numero a BCD
 	la a0, buffer_bcd
 	
-	#-- Tamaño en digitos bcd: 8
+	#-- Tamaño en digitos bcd: 4
 	#-- Un numero entero de 16 bits en base hexadecimal tiene como
 	#-- maximo 4 digitos
 	li a1, HEX16_MAX_DIGITS    #-- Tamaño en digitos bcd
@@ -269,6 +269,93 @@ sputs_hex16:
 	ret
 #-------------------------------------------------------------
 
+#------------ sputs_hex8(buffer, num) -------------------------
+sputs_hex8:
+	#-----------------------------------------------------------------------
+	#-- sputs_hex8(buffer_str, num): Imprimir un numero entero sin signo de
+	#--     8 bits en un buffer, usando digitos hexadecimales
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Buffer donde imprimir la cadena
+	#--   -a1: Numero entero sin signo
+	#--
+	#-- SALIDAS: 
+	#--   -a0: Puntero al final de la cadena
+	#-----------------------------------------------------------------------
+	.global sputs_hex8
+
+	STACK16
+
+	#-- s0: Puntero al buffer
+	mv s0, a0
+	
+	#-- t0: Numero entero a imprimir
+	mv t0, a1
+
+	#------------- Convertir numero a BCD
+	la a0, buffer_bcd
+	
+	#-- Tamaño en digitos bcd: 2
+	#-- Un numero entero de 8 bits en base hexadecimal tiene como
+	#-- maximo 2 digitos
+	li a1, HEX8_MAX_DIGITS    #-- Tamaño en digitos bcd
+	mv a2, t0                  #-- Numero a convertir
+	li a3, BASE_HEXADECIMAL    #-- Base
+	jal u32_to_unpackedBCD
+
+	# -------- Convertir BCD a cadena
+	mv a0, s0            #-- Buffer str
+	la a1, buffer_bcd    #-- Buffer bcd
+	jal unpackedBCD_to_string
+	#-- a0: Puntero al final de la cadena
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
+
+#------------ sputs_hex4(buffer, num) -------------------------
+sputs_hex4:
+	#-----------------------------------------------------------------------
+	#-- sputs_hex4(buffer_str, num): Imprimir un numero entero sin signo de
+	#--     4 bits en un buffer, usando digitos hexadecimales
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Buffer donde imprimir la cadena
+	#--   -a1: Numero entero sin signo
+	#--
+	#-- SALIDAS: 
+	#--   -a0: Puntero al final de la cadena
+	#-----------------------------------------------------------------------
+	.global sputs_hex4
+
+	STACK16
+
+	#-- s0: Puntero al buffer
+	mv s0, a0
+	
+	#-- t0: Numero entero a imprimir
+	mv t0, a1
+
+	#------------- Convertir numero a BCD
+	la a0, buffer_bcd
+	
+	#-- Tamaño en digitos bcd: 1
+	#-- Un numero entero de 4 bits en base hexadecimal tiene como
+	#-- maximo 1 digito
+	li a1, HEX4_MAX_DIGITS    #-- Tamaño en digitos bcd
+	mv a2, t0                  #-- Numero a convertir
+	li a3, BASE_HEXADECIMAL    #-- Base
+	jal u32_to_unpackedBCD
+
+	# -------- Convertir BCD a cadena
+	mv a0, s0            #-- Buffer str
+	la a1, buffer_bcd    #-- Buffer bcd
+	jal unpackedBCD_to_string
+	#-- a0: Puntero al final de la cadena
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
 
 
 

@@ -102,6 +102,32 @@ msg: .string %str
 .end_macro
 
 
+#---------------------- SPUTS_HEX8 -----------------
+.macro SPUTS_HEX8I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_hex8
+.end_macro
+
+.macro SPUTS_HEX8I(%num)
+  li a1, %num
+  jal sputs_hex8
+.end_macro
+
+#---------------------- SPUTS_HEX4 -----------------
+.macro SPUTS_HEX4I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_hex4
+.end_macro
+
+.macro SPUTS_HEX4I(%num)
+  li a1, %num
+  jal sputs_hex4
+.end_macro
+
+
+
 #------------------------ BCD_GET_DIGIT_SIZE ------------
 .macro BCD_GET_DIGIT_SIZE(%size)
   li a0, %size
