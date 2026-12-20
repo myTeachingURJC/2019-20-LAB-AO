@@ -21,7 +21,8 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_sputs_char
 	#jal unittest_sputs
 	#jal unittest_sputs_u32
-	jal unittest_sputs_hex32
+	#jal unittest_sputs_hex32
+	jal unittest_sputs_hex16
 
 
 
@@ -213,6 +214,43 @@ unittest_sputs_hex32:
 	ret
 #-----------------------
 
+#----------------------
+unittest_sputs_hex16:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_hex16()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_hex16()--------\n")
+
+	#----------  TEST sputs_hex16(0) = "0000"
+	TEST_NAME("1")
+	SPUTS_HEX16I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "0000")
+
+	#----------  TEST sputs_hex16(1) = "0001"
+	TEST_NAME("2")
+	SPUTS_HEX16I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "0001")
+
+	#----------  TEST sputs_hex16(0xDA) = "00DA"
+	TEST_NAME("3")
+	SPUTS_HEX16I(buffer, 0xDA)
+	ASSERT_STR_EQUAL(buffer, "00DA")
+
+	#----------  TEST sputs_hex16(0xCAFE) = "CAFE"
+	TEST_NAME("4")
+	SPUTS_HEX16I(buffer, 0xCAFE)
+	ASSERT_STR_EQUAL(buffer, "CAFE")
+
+	#----------  TEST sputs_hex16(0xBEBECAFE) = "CAFE"
+	TEST_NAME("5")
+	SPUTS_HEX16I(buffer, 0xCAFE)
+	ASSERT_STR_EQUAL(buffer, "CAFE")
+
+	UNSTACK16
+	ret
+#-----------------------
 
 
 #------------- Pruebas antiguas

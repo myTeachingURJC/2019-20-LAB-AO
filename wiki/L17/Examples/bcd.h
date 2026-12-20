@@ -25,6 +25,24 @@
   #-- un numero de 32 bits
   .eqv HEX32_MAX_DIGITS 8
 
+  ##-- Numero maximo de digitos hexadecimales para representar
+  #-- un numero de 16 bits
+  .eqv HEX16_MAX_DIGITS 4
+  .eqv HEX8_MAX_DIGITS  2
+  .eqv HEX4_MAX_DIGITS  1
+
+  .eqv OCT32_MAX_DIGITS 11
+  .eqv OCT16_MAX_DIGITS 6
+  .eqv OCT8_MAX_DIGITS  3
+  .eqv OCT3_MAX_DIGITS  1
+
+  .eqv BIN32_MAX_DIGITS 32
+  .eqv BIN16_MAX_DIGITS 16
+  .eqv BIN8_MAX_DIGITS 8
+  .eqv BIN4_MAX_DIGITS 4
+  .eqv BIN2_MAX_DIGITS 2
+  .eqv BIN1_MAX_DIGITS 1
+
 #------------------------ BCD_to_ASCII(dig) ------------
 .macro BCD_TO_ASCII(%dig)
   li a0, %dig

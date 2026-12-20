@@ -77,7 +77,6 @@ msg: .string %str
   jal sputs_u32
 .end_macro
 
-
 #---------------------- SPUTS_HEX32 -----------------
 .macro SPUTS_HEX32I(%buffer, %num)
   la a0, %buffer
@@ -90,7 +89,17 @@ msg: .string %str
   jal sputs_hex32
 .end_macro
 
+#---------------------- SPUTS_HEX16 -----------------
+.macro SPUTS_HEX16I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_hex16
+.end_macro
 
+.macro SPUTS_HEX16I(%num)
+  li a1, %num
+  jal sputs_hex16
+.end_macro
 
 
 #------------------------ BCD_GET_DIGIT_SIZE ------------
