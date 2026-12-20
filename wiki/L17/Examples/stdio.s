@@ -357,10 +357,137 @@ sputs_hex4:
 	ret
 #-------------------------------------------------------------
 
+#------------ sputs_bin32(buffer, num) -------------------------
+sputs_bin32:
+	#-----------------------------------------------------------------------
+	#-- sputs_bin32(buffer_str, num): Imprimir un numero entero sin signo de
+	#--     32 bits en un buffer, usando digitos binarios
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Buffer donde imprimir la cadena
+	#--   -a1: Numero entero sin signo
+	#--
+	#-- SALIDAS: 
+	#--   -a0: Puntero al final de la cadena
+	#-----------------------------------------------------------------------
+	.global sputs_bin32
 
+	STACK16
 
+	#-- s0: Puntero al buffer
+	mv s0, a0
+	
+	#-- t0: Numero entero a imprimir
+	mv t0, a1
 
+	#------------- Convertir numero a BCD
+	la a0, buffer_bcd
+	
+	#-- Tamaño en digitos bcd: 32
+	#-- Un numero entero de 32 bits en base binaria tiene como
+	#-- maximo 32 digito
+	li a1, BIN32_MAX_DIGITS    #-- Tamaño en digitos bcd
+	mv a2, t0                  #-- Numero a convertir
+	li a3, BASE_BINARIA        #-- Base
+	jal u32_to_unpackedBCD
 
+	# -------- Convertir BCD a cadena
+	mv a0, s0            #-- Buffer str
+	la a1, buffer_bcd    #-- Buffer bcd
+	jal unpackedBCD_to_string
+	#-- a0: Puntero al final de la cadena
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
+
+#------------ sputs_bin16(buffer, num) -------------------------
+sputs_bin16:
+	#-----------------------------------------------------------------------
+	#-- sputs_bin16(buffer_str, num): Imprimir un numero entero sin signo de
+	#--     16 bits en un buffer, usando digitos binarios
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Buffer donde imprimir la cadena
+	#--   -a1: Numero entero sin signo
+	#--
+	#-- SALIDAS: 
+	#--   -a0: Puntero al final de la cadena
+	#-----------------------------------------------------------------------
+	.global sputs_bin16
+
+	STACK16
+
+	#-- s0: Puntero al buffer
+	mv s0, a0
+	
+	#-- t0: Numero entero a imprimir
+	mv t0, a1
+
+	#------------- Convertir numero a BCD
+	la a0, buffer_bcd
+	
+	#-- Tamaño en digitos bcd: 16
+	#-- Un numero entero de 16 bits en base binaria tiene como
+	#-- maximo 16 digito
+	li a1, BIN16_MAX_DIGITS    #-- Tamaño en digitos bcd
+	mv a2, t0                  #-- Numero a convertir
+	li a3, BASE_BINARIA        #-- Base
+	jal u32_to_unpackedBCD
+
+	# -------- Convertir BCD a cadena
+	mv a0, s0            #-- Buffer str
+	la a1, buffer_bcd    #-- Buffer bcd
+	jal unpackedBCD_to_string
+	#-- a0: Puntero al final de la cadena
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
+
+#------------ sputs_bin8(buffer, num) -------------------------
+sputs_bin8:
+	#-----------------------------------------------------------------------
+	#-- sputs_bin8(buffer_str, num): Imprimir un numero entero sin signo de
+	#--     8 bits en un buffer, usando digitos binarios
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Buffer donde imprimir la cadena
+	#--   -a1: Numero entero sin signo
+	#--
+	#-- SALIDAS: 
+	#--   -a0: Puntero al final de la cadena
+	#-----------------------------------------------------------------------
+	.global sputs_bin8
+
+	STACK16
+
+	#-- s0: Puntero al buffer
+	mv s0, a0
+	
+	#-- t0: Numero entero a imprimir
+	mv t0, a1
+
+	#------------- Convertir numero a BCD
+	la a0, buffer_bcd
+	
+	#-- Tamaño en digitos bcd: 8
+	#-- Un numero entero de 8 bits en base binaria tiene como
+	#-- maximo 8 digito
+	li a1, BIN8_MAX_DIGITS     #-- Tamaño en digitos bcd
+	mv a2, t0                  #-- Numero a convertir
+	li a3, BASE_BINARIA        #-- Base
+	jal u32_to_unpackedBCD
+
+	# -------- Convertir BCD a cadena
+	mv a0, s0            #-- Buffer str
+	la a1, buffer_bcd    #-- Buffer bcd
+	jal unpackedBCD_to_string
+	#-- a0: Puntero al final de la cadena
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
 
 
 

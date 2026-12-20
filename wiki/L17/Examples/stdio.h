@@ -127,6 +127,43 @@ msg: .string %str
 .end_macro
 
 
+#---------------------- SPUTS_BIN32 -----------------
+.macro SPUTS_BIN32I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_bin32
+.end_macro
+
+.macro SPUTS_BIN32I(%num)
+  li a1, %num
+  jal sputs_bin32
+.end_macro
+
+#---------------------- SPUTS_BIN16 -----------------
+.macro SPUTS_BIN16I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_bin16
+.end_macro
+
+.macro SPUTS_BIN16I(%num)
+  li a1, %num
+  jal sputs_bin16
+.end_macro
+
+#---------------------- SPUTS_BIN8 -----------------
+.macro SPUTS_BIN8I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_bin8
+.end_macro
+
+.macro SPUTS_BIN8I(%num)
+  li a1, %num
+  jal sputs_bin8
+.end_macro
+
+
 
 #------------------------ BCD_GET_DIGIT_SIZE ------------
 .macro BCD_GET_DIGIT_SIZE(%size)

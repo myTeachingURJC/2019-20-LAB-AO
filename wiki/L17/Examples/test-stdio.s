@@ -24,7 +24,10 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_sputs_hex32
 	#jal unittest_sputs_hex16
 	#jal unittest_sputs_hex8
-	jal unittest_sputs_hex4
+	#jal unittest_sputs_hex4
+	#jal unittest_sputs_bin32
+	#jal unittest_sputs_bin16
+	jal unittest_sputs_bin8
 
 
 
@@ -306,17 +309,17 @@ unittest_sputs_hex4:
 	SPUTS_HEX4I(buffer, 0)
 	ASSERT_STR_EQUAL(buffer, "0")
 
-	#----------  TEST sputs_hex8(1) = "1"
+	#----------  TEST sputs_hex4(1) = "1"
 	TEST_NAME("2")
 	SPUTS_HEX4I(buffer, 1)
 	ASSERT_STR_EQUAL(buffer, "1")
 
-	#----------  TEST sputs_hex8(0xDA) = "FA"
+	#----------  TEST sputs_hex4(0xDA) = "FA"
 	TEST_NAME("3")
 	SPUTS_HEX4I(buffer, 0xFA)
 	ASSERT_STR_EQUAL(buffer, "A")
 
-	#----------  TEST sputs_hex8(0xCAFE) = "E"
+	#----------  TEST sputs_hex4(0xCAFE) = "E"
 	TEST_NAME("4")
 	SPUTS_HEX4I(buffer, 0xCAFE)
 	ASSERT_STR_EQUAL(buffer, "E")
@@ -325,7 +328,129 @@ unittest_sputs_hex4:
 	ret
 #-----------------------
 
+#----------------------
+unittest_sputs_bin32:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_bin32()
+	#-------------------------------------------
+	STACK16
 
+	TEST_TITTLE("----- sputs_bin32()--------\n")
+
+	#----------  TEST sputs_bin32(0) = "00000000000000000000000000000000"
+	TEST_NAME("1")
+	SPUTS_BIN32I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "00000000000000000000000000000000")
+
+	#----------  TEST sputs_bin32(1) = "00000000000000000000000000000001"
+	TEST_NAME("2")
+	SPUTS_BIN32I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "00000000000000000000000000000001")
+
+	#----------  TEST sputs_bin32(0xAA) = "00000000000000000000000010101010"
+	TEST_NAME("3")
+	SPUTS_BIN32I(buffer, 0xAA)
+	ASSERT_STR_EQUAL(buffer, "00000000000000000000000010101010")
+
+	#----------  TEST sputs_bin32(0xF0F0) = "00000000000000001111000011110000"
+	TEST_NAME("4")
+	SPUTS_BIN32I(buffer, 0xF0F0)
+	ASSERT_STR_EQUAL(buffer, "00000000000000001111000011110000")
+
+	#----------  TEST sputs_bin32(0xAAFF0F0F) = "10101010111111110000111100001111"
+	TEST_NAME("5")
+	SPUTS_BIN32I(buffer, 0xAAFF0F0F)
+	ASSERT_STR_EQUAL(buffer, "10101010111111110000111100001111")
+
+	#----------  TEST sputs_bin32(0xFFFFFFFF) = "11111111111111111111111111111111"
+	TEST_NAME("6")
+	SPUTS_BIN32I(buffer, 0xFFFFFFFF)
+	ASSERT_STR_EQUAL(buffer, "11111111111111111111111111111111")
+
+	UNSTACK16
+	ret
+#-----------------------
+
+#----------------------
+unittest_sputs_bin16:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_bin16()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_bin16()--------\n")
+
+	#----------  TEST sputs_bin16(0) = "0000000000000000"
+	TEST_NAME("1")
+	SPUTS_BIN16I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "0000000000000000")
+
+	#----------  TEST sputs_bin16(1) = "0000000000000001"
+	TEST_NAME("2")
+	SPUTS_BIN16I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "0000000000000001")
+
+	#----------  TEST sputs_bin16(0xAA) = "0000000010101010"
+	TEST_NAME("3")
+	SPUTS_BIN16I(buffer, 0xAA)
+	ASSERT_STR_EQUAL(buffer, "0000000010101010")
+
+	#----------  TEST sputs_bin16(0xF0F0) = "1111000011110000"
+	TEST_NAME("4")
+	SPUTS_BIN16I(buffer, 0xF0F0)
+	ASSERT_STR_EQUAL(buffer, "1111000011110000")
+
+	#----------  TEST sputs_bin16(0xAAFF0F0F) = "0000111100001111"
+	TEST_NAME("5")
+	SPUTS_BIN16I(buffer, 0xAAFF0F0F)
+	ASSERT_STR_EQUAL(buffer, "0000111100001111")
+
+	#----------  TEST sputs_bin16(0xFFFFFFFF) = "1111111111111111"
+	TEST_NAME("6")
+	SPUTS_BIN16I(buffer, 0xFFFFFFFF)
+	ASSERT_STR_EQUAL(buffer, "1111111111111111")
+
+	UNSTACK16
+	ret
+#-----------------------
+
+#----------------------
+unittest_sputs_bin8:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_bin8()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_bin8()--------\n")
+
+	#----------  TEST sputs_bin8(0) = "00000000"
+	TEST_NAME("1")
+	SPUTS_BIN8I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "00000000")
+
+	#----------  TEST sputs_bin8(1) = "00000001"
+	TEST_NAME("2")
+	SPUTS_BIN8I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "00000001")
+
+	#----------  TEST sputs_bin8(0xAA) = "10101010"
+	TEST_NAME("3")
+	SPUTS_BIN8I(buffer, 0xAA)
+	ASSERT_STR_EQUAL(buffer, "10101010")
+
+	#----------  TEST sputs_bin8(0xF0F0) = "11110000"
+	TEST_NAME("4")
+	SPUTS_BIN8I(buffer, 0xF0F0)
+	ASSERT_STR_EQUAL(buffer, "11110000")
+
+	#----------  TEST sputs_bin8(0xFFFFFFFF) = "11111111"
+	TEST_NAME("5")
+	SPUTS_BIN8I(buffer, 0xFFFFFFFF)
+	ASSERT_STR_EQUAL(buffer, "11111111")
+
+	UNSTACK16
+	ret
+#-----------------------
 
 
 #------------- Pruebas antiguas
