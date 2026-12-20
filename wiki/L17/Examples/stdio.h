@@ -175,6 +175,32 @@ msg: .string %str
   jal sputs_bin4
 .end_macro
 
+#---------------------- SPUTS_BIN2 -----------------
+.macro SPUTS_BIN2I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_bin2
+.end_macro
+
+.macro SPUTS_BIN2I(%num)
+  li a1, %num
+  jal sputs_bin2
+.end_macro
+
+#---------------------- SPUTS_BIN1 -----------------
+.macro SPUTS_BIN1I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_bin1
+.end_macro
+
+.macro SPUTS_BIN1I(%num)
+  li a1, %num
+  jal sputs_bin1
+.end_macro
+
+
+
 
 #------------------------ BCD_GET_DIGIT_SIZE ------------
 .macro BCD_GET_DIGIT_SIZE(%size)
