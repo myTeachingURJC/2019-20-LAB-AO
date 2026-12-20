@@ -10,13 +10,20 @@
   .eqv MAX_BCD_BUFFER 33
 
   #-- Constantes relacionadas con la base
+  .eqv BASE_BINARIA 2
+  .eqv BASE_OCTAL   8
   .eqv BASE_DECIMAL 10
+  .eqv BASE_HEXADECIMAL 16
   
   #-- Constantes relacionadas con el numero maximo de digitos
   #-------- Sistema decimal
   #-- Numero maximo de digitos decimales para representar
   #-- un numero de 32 bits
   .eqv U32_MAX_DIGITS  10
+
+  #-- Numero maximo de digitos hexadecimales para representar
+  #-- un numero de 32 bits
+  .eqv HEX32_MAX_DIGITS 8
 
 #------------------------ BCD_to_ASCII(dig) ------------
 .macro BCD_TO_ASCII(%dig)

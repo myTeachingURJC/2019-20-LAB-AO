@@ -78,6 +78,12 @@ msg: .string %str
 .end_macro
 
 
+#---------------------- SPUTS_HEX32 -----------------
+
+
+
+
+
 #------------------------ BCD_GET_DIGIT_SIZE ------------
 .macro BCD_GET_DIGIT_SIZE(%size)
   li a0, %size
