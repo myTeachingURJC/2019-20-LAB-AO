@@ -11,18 +11,29 @@
 	#-- Longitud maxima del buffer de pruebas
 	.eqv MAX 256
 
+	#-- Constantes relacionadas con la BASE
+	.eqv BINARIO 2
+	.eqv OCTAL   8
+	.eqv DECIMAL 10
+	.eqv HEXADECIMAL 16
+	
+
 	.data
 	#-- Buffer de prueba para imprimir
 buffer_str: .space MAX
+
+	#-- Buffer para guardar un numero BCD DESEMPAQUETADO
+buffer_bcd: .space MAX_BCD_BUFFER
 
     .text
 
     #-------------------------
     #-- TESTS UNITARIOS
     #-------------------------
-    jal unittest_BCD_to_ascii
+    #jal unittest_BCD_to_ascii
 	#jal unittest_unpackedBCD_to_string
 	#jal unittest_unpackedBCD_skip_leading_0s
+	jal unittest_u32_to_unpackedBCD
 
 
     #-- Terminar
@@ -197,3 +208,189 @@ unittest_unpackedBCD_skip_leading_0s:
 
 	UNSTACK16
 #-----------------------------
+
+#-----------------------------
+unittest_u32_to_unpackedBCD:
+	.text
+
+	STACK16
+
+	TEST_TITTLE("----- unittest_u32_to_unpackedBCD()--------\n")
+
+    #-- u32_to_unpackedBCD(buffer_bcd, size, num, base)
+
+    #------------------ Pruebas con el 0 -----------------------------
+	#-- u32_to_unpackedBCD(buff, 1, 0, DECIMAL) = "0"
+	TEST_NAME("1")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 4, 0, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "0000")
+
+	#-- u32_to_unpackedBCD(buff, 4, 0, DECIMAL) = "0000"
+	TEST_NAME("2")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 4, 0, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "0000")
+
+	#-- u32_to_unpackedBCD(buff, 8, 0, DECIMAL) = "00000000"
+	TEST_NAME("3")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 8, 0, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "00000000")
+
+	#-- u32_to_unpackedBCD(buff, 16, 0, DECIMAL) = "0000000000000000"
+	TEST_NAME("4")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 16, 0, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "0000000000000000")
+
+	#-- u32_to_unpackedBCD(buff, 32, 0, DECIMAL) = 
+	#--     "00000000000000000000000000000000"
+	TEST_NAME("5")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 32, 0, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "00000000000000000000000000000000")
+
+	#----------------- Pruebas en base decimal -----------------------
+	#-- u32_to_unpackedBCD(buff, 1, 5, DECIMAL) = "5"
+	TEST_NAME("6")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 1, 5, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "5")
+
+	#-- u32_to_unpackedBCD(buff, 2, 98, DECIMAL) = "98"
+	TEST_NAME("7")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 2, 98, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "98")
+
+	#-- u32_to_unpackedBCD(buff, 3, 100, DECIMAL) = "100"
+	TEST_NAME("8")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 3, 100, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "100")
+
+	#-- u32_to_unpackedBCD(buff, 4, 2026, DECIMAL) = "2026"
+	TEST_NAME("9")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 4, 2026, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "2026")
+
+	#-- u32_to_unpackedBCD(buff, 10, 123456789, DECIMAL) = "0123456789"
+	TEST_NAME("10")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 10, 123456789, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "0123456789")
+
+	#-- u32_to_unpackedBCD(buff, 14, 123456789, DECIMAL) = "00000123456789"
+	TEST_NAME("11")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 14, 123456789, DECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "00000123456789")
+
+	#----------------- Pruebas en base binaria -----------------------
+	#-- u32_to_unpackedBCD(buff, 8, 0xAA, BINARIO) = "10101010"
+	TEST_NAME("12")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 8, 0xAA, BINARIO)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "10101010")
+
+	#-- u32_to_unpackedBCD(buff, 8, 0xFF, BINARIO) = "11111111"
+	TEST_NAME("13")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 8, 0xFF, BINARIO)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "11111111")
+
+	#-- u32_to_unpackedBCD(buff, 16, 0xF0F0, BINARIO) = "1111000011110000"
+	TEST_NAME("14")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 16, 0xF0F0, BINARIO)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "1111000011110000")
+
+	#-- u32_to_unpackedBCD(buff, 32, 0xAAFFF0F0, BINARIO) =
+	#--        "1010111111111111000011110000"
+	TEST_NAME("15")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 32, 0xAAFFF0F0, BINARIO)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "10101010111111111111000011110000")
+
+	#-- u32_to_unpackedBCD(buff, 32, 0x1, BINARIO) =
+	#--        "00000000000000000000000000000001"
+	TEST_NAME("16")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 32, 0x00000001, BINARIO)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "00000000000000000000000000000001")
+
+	#----------------- Pruebas en base octal -----------------------
+	#-- u32_to_unpackedBCD(buff, 3, 0o777, OCTAL) = "777"
+	TEST_NAME("17")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 3, 511, OCTAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "777")
+
+	#-- u32_to_unpackedBCD(buff, 6, 0o234567, OCTAL) = "234567"
+	TEST_NAME("18")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 6, 80247, OCTAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "234567")
+
+	#----------------- Pruebas en base hexadecimal -----------------------
+	#-- u32_to_unpackedBCD(buff, 2, 0xAA, HEXADECIMAL) = "AA"
+	TEST_NAME("19")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 2, 0xAA, HEXADECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "AA")
+
+	#-- u32_to_unpackedBCD(buff, 2, 0x0F, HEXADECIMAL) = "0F"
+	TEST_NAME("20")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 2, 0x0F, HEXADECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "0F")
+
+	#-- u32_to_unpackedBCD(buff, 4, 0xCAFE, HEXADECIMAL) = "CAFE"
+	TEST_NAME("21")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 4, 0xCAFE, HEXADECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "CAFE")
+
+	#-- u32_to_unpackedBCD(buff, 8, 0xCAFEBACA, HEXADECIMAL) = "CAFEBACA"
+	TEST_NAME("22")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 8, 0xCAFEBACA, HEXADECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "CAFEBACA")
+
+	#-- u32_to_unpackedBCD(buff, 16, 0xBEBECAFE, HEXADECIMAL) = 
+	#--         "00000000BEBECAFE"
+	TEST_NAME("23")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 16, 0xBEBECAFE, HEXADECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "00000000BEBECAFE")
+
+	#-- u32_to_unpackedBCD(buff, 32, 0xABCDEF01, HEXADECIMAL) = 
+	#--         "000000000000000000000000ABCDEF01"
+	TEST_NAME("24")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 32, 0xABCDEF01, HEXADECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "000000000000000000000000ABCDEF01")
+
+	#----------------- Pruebas de truncado -----------------------
+	#-- u32_to_unpackedBCD(buff, 2, 0xCAFE, HEXADECIMAL) = "FE"
+	TEST_NAME("25")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 2, 0xCAFE, HEXADECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "FE")
+
+	#-- u32_to_unpackedBCD(buff, 4, 0xCAFEBACA, HEXADECIMAL) = "BACA"
+	TEST_NAME("26")
+	U32_TO_UNPACKEDBCD(buffer_bcd, 4, 0xCAFEBACA, HEXADECIMAL)
+	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
+	ASSERT_STR_EQUAL(buffer_str, "BACA")
+
+
+
+
+
+
+	UNSTACK16
+	ret
+

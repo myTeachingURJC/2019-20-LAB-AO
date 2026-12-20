@@ -32,3 +32,13 @@
   la a0, %buffer_bcd
   jal unpackedBCD_skip_leading_0s
 .end_macro
+
+#----------- U32_TO_UNPACKEDBCD(buffer_bcd, size, num, base) ---
+.macro U32_TO_UNPACKEDBCD(%buffer_bcd, %size, %num, %base)
+  la a0, %buffer_bcd
+  li a1, %size
+  li a2, %num
+  li a3, %base
+  jal u32_to_unpackedBCD
+.end_macro
+
