@@ -30,11 +30,10 @@ buffer_bcd: .space MAX_BCD_BUFFER
     #-------------------------
     #-- TESTS UNITARIOS
     #-------------------------
-    #jal unittest_BCD_to_ascii
-	#jal unittest_unpackedBCD_to_string
-	#jal unittest_unpackedBCD_skip_leading_0s
+    jal unittest_BCD_to_ascii
+	jal unittest_unpackedBCD_to_string
+	jal unittest_unpackedBCD_skip_leading_0s
 	jal unittest_u32_to_unpackedBCD
-
 
     #-- Terminar
     EXIT
@@ -385,10 +384,6 @@ unittest_u32_to_unpackedBCD:
 	U32_TO_UNPACKEDBCD(buffer_bcd, 4, 0xCAFEBACA, HEXADECIMAL)
 	UNPACKEDBCD_TO_STRING(buffer_str, buffer_bcd) 
 	ASSERT_STR_EQUAL(buffer_str, "BACA")
-
-
-
-
 
 
 	UNSTACK16
