@@ -5,14 +5,13 @@
 	.include "stdio.h"
 	.include "unittest.h"
 	.include "stack.h"
-	.include "test-stdio.h"
 
 	#-- Longitud maxima del buffer de pruebas
-	.eqv MAX 256
+	.eqv MAX_BUFFER_STR 256
 
 	.data
 	#-- Buffer de prueba para imprimir
-buffer: .space MAX
+buffer: .space MAX_BUFFER_STR
 
 	.text
 	
@@ -20,7 +19,8 @@ buffer: .space MAX
 	#-- TESTS UNITARIOS
 	#-----------------------------
 	#jal unittest_sputs_char
-	jal unittest_sputs
+	#jal unittest_sputs
+	jal unittest_sputs_u32
 
 
 
@@ -125,6 +125,57 @@ unittest_sputs:
 	ret
 #----------------------
 
+#----------------------
+unittest_sputs_u32:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_u32()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_u32()--------\n")
+
+	#----------  TEST sputs_u32(0) = "0"
+	TEST_NAME("1")
+	SPUTS_U32I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "0")
+
+	#----------  TEST sputs_u32(1) = "1"
+	TEST_NAME("2")
+	SPUTS_U32I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "1")
+
+	#----------  TEST sputs_u32(56) = "56"
+	TEST_NAME("3")
+	SPUTS_U32I(buffer, 56)
+	ASSERT_STR_EQUAL(buffer, "56")
+
+	#----------  TEST sputs_u32(123) = "123"
+	TEST_NAME("4")
+	SPUTS_U32I(buffer, 123)
+	ASSERT_STR_EQUAL(buffer, "123")
+
+	#----------  TEST sputs_u32(2026) = "2026"
+	TEST_NAME("5")
+	SPUTS_U32I(buffer, 2026)
+	ASSERT_STR_EQUAL(buffer, "2026")
+
+	#----------  TEST sputs_u32(0xFFFFFFFF) = "4294967295"
+	TEST_NAME("6")
+	SPUTS_U32I(buffer, 0xFFFFFFFF)
+	ASSERT_STR_EQUAL(buffer, "4294967295")
+
+	#----------  TEST sputs_u32(1234567890) = "1234567890"
+	TEST_NAME("6")
+	SPUTS_U32I(buffer, 1234567890)
+	ASSERT_STR_EQUAL(buffer, "1234567890")
+
+
+	UNSTACK16
+	ret
+#-----------------------
+
+
+#------------- Pruebas antiguas
 #-----------------------
 unittest_BCD_get_mask:
  #---------------------------------------

@@ -50,7 +50,7 @@ msg: .string %str
 #---------------------- SPUTS ----------------------
 .macro SPUTSI(%buffer, %str)
   .data
-msg: .string %str
+ msg: .string %str
   .text
   la a0, %buffer
   la a1, msg
@@ -59,10 +59,22 @@ msg: .string %str
 
 .macro SPUTSI(%str)
   .data
-msg: .string %str
+ msg: .string %str
   .text
   la a1, msg
   jal sputs
+.end_macro
+
+#---------------------- SPUTS_U32 ------------------
+.macro SPUTS_U32I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_u32
+.end_macro
+
+.macro PUTS_U32I(%num)
+  li a1, %num
+  jal sputs_u32
 .end_macro
 
 
