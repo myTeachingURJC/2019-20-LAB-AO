@@ -30,7 +30,8 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_sputs_bin8
 	#jal unittest_sputs_bin4
 	#jal unittest_sputs_bin2
-	jal unittest_sputs_bin1
+	#jal unittest_sputs_bin1
+	jal unittest_sputs_oct32
 
 
 
@@ -559,6 +560,68 @@ unittest_sputs_bin1:
 	ret
 #-----------------------
 
+#----------------------
+unittest_sputs_oct32:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_oct32()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_oct32()--------\n")
+
+	#----------  TEST sputs_oct32(0) = "00000000000"
+	TEST_NAME("1")
+	SPUTS_OCT32I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "00000000000")
+
+	#----------  TEST sputs_oct32(1) = "00000000001"
+	TEST_NAME("2")
+	SPUTS_OCT32I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "00000000001")
+
+	#----------  TEST sputs_oct32(0o10) = "00000000010"
+	TEST_NAME("3")
+	SPUTS_OCT32I(buffer, 0x8)
+	ASSERT_STR_EQUAL(buffer, "00000000010")
+
+	#----------  TEST sputs_oct32(0o77) = "00000000077"
+	TEST_NAME("4")
+	SPUTS_OCT32I(buffer, 0x3F)
+	ASSERT_STR_EQUAL(buffer, "00000000077")
+
+	#----------  TEST sputs_oct32(0o1234) = "00000001234"
+	TEST_NAME("5")
+	SPUTS_OCT32I(buffer, 0x29C)
+	ASSERT_STR_EQUAL(buffer, "00000001234")
+
+	#----------  TEST sputs_oct32(0o7777) = "00000007777"
+	TEST_NAME("6")
+	SPUTS_OCT32I(buffer, 0xFFF)
+	ASSERT_STR_EQUAL(buffer, "00000007777")
+
+	#----------  TEST sputs_oct32(0o12345670) = "00012345670"
+	TEST_NAME("7")
+	SPUTS_OCT32I(buffer, 0x29cbb8)
+	ASSERT_STR_EQUAL(buffer, "00012345670")
+
+	#----------  TEST sputs_oct32(0o77777777) = "00077777777"
+	TEST_NAME("8")
+	SPUTS_OCT32I(buffer, 0xFFFFFF)
+	ASSERT_STR_EQUAL(buffer, "00077777777")
+
+	#----------  TEST sputs_oct32(0o12345670123) = "12345670123"
+	TEST_NAME("9")
+	SPUTS_OCT32I(buffer, 0x53977053)
+	ASSERT_STR_EQUAL(buffer, "12345670123")
+
+	#----------  TEST sputs_oct32(0xFFFFFFFF) = "37777777777"
+	TEST_NAME("10")
+	SPUTS_OCT32I(buffer, 0xFFFFFFFF)
+	ASSERT_STR_EQUAL(buffer, "37777777777")
+
+	UNSTACK16
+	ret
+#-----------------------
 
 #------------- Pruebas antiguas
 #-----------------------

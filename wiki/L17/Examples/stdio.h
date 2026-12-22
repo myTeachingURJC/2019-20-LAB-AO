@@ -199,6 +199,18 @@ msg: .string %str
   jal sputs_bin1
 .end_macro
 
+#---------------------- SPUTS_OCT32 -----------------
+.macro SPUTS_OCT32I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_oct32
+.end_macro
+
+.macro SPUTS_OCT32I(%num)
+  li a1, %num
+  jal sputs_oct32
+.end_macro
+
 
 
 
