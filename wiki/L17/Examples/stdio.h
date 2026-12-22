@@ -212,7 +212,29 @@ msg: .string %str
 .end_macro
 
 
+#---------------------- SPUTS_OCT16 -----------------
+.macro SPUTS_OCT16I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_oct16
+.end_macro
 
+.macro SPUTS_OCT16I(%num)
+  li a1, %num
+  jal sputs_oct16
+.end_macro
+
+#---------------------- SPUTS_OCT8 -----------------
+.macro SPUTS_OCT8I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_oct8
+.end_macro
+
+.macro SPUTS_OCT8I(%num)
+  li a1, %num
+  jal sputs_oct8
+.end_macro
 
 #------------------------ BCD_GET_DIGIT_SIZE ------------
 .macro BCD_GET_DIGIT_SIZE(%size)

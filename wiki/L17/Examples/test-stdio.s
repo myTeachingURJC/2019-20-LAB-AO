@@ -31,7 +31,9 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_sputs_bin4
 	#jal unittest_sputs_bin2
 	#jal unittest_sputs_bin1
-	jal unittest_sputs_oct32
+	#jal unittest_sputs_oct32
+	#jal unittest_sputs_oct16
+	jal unittest_sputs_oct8
 
 
 
@@ -618,6 +620,104 @@ unittest_sputs_oct32:
 	TEST_NAME("10")
 	SPUTS_OCT32I(buffer, 0xFFFFFFFF)
 	ASSERT_STR_EQUAL(buffer, "37777777777")
+
+	UNSTACK16
+	ret
+#-----------------------
+
+#----------------------
+unittest_sputs_oct16:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_oct16()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_oct16()--------\n")
+
+	#----------  TEST sputs_oct16(0) = "000000"
+	TEST_NAME("1")
+	SPUTS_OCT16I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "000000")
+
+	#----------  TEST sputs_oct16(1) = "000001"
+	TEST_NAME("2")
+	SPUTS_OCT16I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "000001")
+
+	#----------  TEST sputs_oct16(0o10) = "000010"
+	TEST_NAME("3")
+	SPUTS_OCT16I(buffer, 0x8)
+	ASSERT_STR_EQUAL(buffer, "000010")
+
+	#----------  TEST sputs_oct16(0o77) = "000077"
+	TEST_NAME("4")
+	SPUTS_OCT16I(buffer, 0x3F)
+	ASSERT_STR_EQUAL(buffer, "000077")
+
+	#----------  TEST sputs_oct16(0o1234) = "001234"
+	TEST_NAME("5")
+	SPUTS_OCT16I(buffer, 0x29C)
+	ASSERT_STR_EQUAL(buffer, "001234")
+
+	#----------  TEST sputs_oct16(0o7777) = "007777"
+	TEST_NAME("6")
+	SPUTS_OCT16I(buffer, 0xFFF)
+	ASSERT_STR_EQUAL(buffer, "007777")
+
+	#----------  TEST sputs_oct16(0o12345670) = "345670"
+	TEST_NAME("7")
+	SPUTS_OCT16I(buffer, 0x29cbb8)
+	ASSERT_STR_EQUAL(buffer, "345670")
+
+	#----------  TEST sputs_oct16(0o77777777) = "777777"
+	TEST_NAME("8")
+	SPUTS_OCT16I(buffer, 0xFFFFFFFF)
+	ASSERT_STR_EQUAL(buffer, "777777")
+
+
+	UNSTACK16
+	ret
+#-----------------------
+
+#----------------------
+unittest_sputs_oct8:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_oct8()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_oct8()--------\n")
+
+	#----------  TEST sputs_oct8(0) = "000"
+	TEST_NAME("1")
+	SPUTS_OCT8I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "000")
+
+	#----------  TEST sputs_oct8(1) = "001"
+	TEST_NAME("2")
+	SPUTS_OCT8I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "001")
+
+	#----------  TEST sputs_oct8(0o10) = "010"
+	TEST_NAME("3")
+	SPUTS_OCT8I(buffer, 0x8)
+	ASSERT_STR_EQUAL(buffer, "010")
+
+	#----------  TEST sputs_oct8(0o77) = "077"
+	TEST_NAME("4")
+	SPUTS_OCT8I(buffer, 0x3F)
+	ASSERT_STR_EQUAL(buffer, "077")
+
+	#----------  TEST sputs_oct8(0o1234) = "234"
+	TEST_NAME("5")
+	SPUTS_OCT8I(buffer, 0x29C)
+	ASSERT_STR_EQUAL(buffer, "234")
+
+	#----------  TEST sputs_oct8(0o7777) = "777"
+	TEST_NAME("6")
+	SPUTS_OCT8I(buffer, 0xFFFFFFFF)
+	ASSERT_STR_EQUAL(buffer, "777")
+
 
 	UNSTACK16
 	ret
