@@ -236,6 +236,18 @@ msg: .string %str
   jal sputs_oct8
 .end_macro
 
+#---------------------- SPUTS_OCT4 -----------------
+.macro SPUTS_OCT4I(%buffer, %num)
+  la a0, %buffer
+  li a1, %num
+  jal sputs_oct4
+.end_macro
+
+.macro SPUTS_OCT4I(%num)
+  li a1, %num
+  jal sputs_oct4
+.end_macro
+
 #------------------------ BCD_GET_DIGIT_SIZE ------------
 .macro BCD_GET_DIGIT_SIZE(%size)
   li a0, %size

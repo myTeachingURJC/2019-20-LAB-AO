@@ -753,6 +753,51 @@ sputs_oct8:
 	ret
 #-------------------------------------------------------------
 
+#------------ sputs_oct4(buffer, num) -------------------------
+sputs_oct4:
+	#-----------------------------------------------------------------------
+	#-- sputs_oct4(buffer_str, num): Imprimir un numero entero sin signo de
+	#--     4 bits en un buffer, usando digitos octales
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Buffer donde imprimir la cadena
+	#--   -a1: Numero entero sin signo
+	#--
+	#-- SALIDAS: 
+	#--   -a0: Puntero al final de la cadena
+	#-----------------------------------------------------------------------
+	.global sputs_oct4
+
+	STACK16
+
+	#-- s0: Puntero al buffer
+	mv s0, a0
+	
+	#-- t0: Numero entero a imprimir
+	mv t0, a1
+
+	#------------- Convertir numero a BCD
+	la a0, buffer_bcd
+	
+	#-- Tamaño en digitos bcd: 1
+	#-- Un numero entero de 4 bits en base binaria tiene como
+	#-- maximo 1 digitos
+	li a1, OCT4_MAX_DIGITS     #-- Tamaño en digitos bcd
+	mv a2, t0                   #-- Numero a convertir
+	li a3, BASE_OCTAL           #-- Base
+	jal u32_to_unpackedBCD
+
+	# -------- Convertir BCD a cadena
+	mv a0, s0            #-- Buffer str
+	la a1, buffer_bcd    #-- Buffer bcd
+	jal unpackedBCD_to_string
+	#-- a0: Puntero al final de la cadena
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
+
+
 
 #------------ BCD_get_mask(size) ------------------------------------
 BCD_get_mask:

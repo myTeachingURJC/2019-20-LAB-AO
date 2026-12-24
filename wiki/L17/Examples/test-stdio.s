@@ -33,7 +33,8 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_sputs_bin1
 	#jal unittest_sputs_oct32
 	#jal unittest_sputs_oct16
-	jal unittest_sputs_oct8
+	#jal unittest_sputs_oct8
+	jal unittest_sputs_oct4
 
 
 
@@ -717,6 +718,40 @@ unittest_sputs_oct8:
 	TEST_NAME("6")
 	SPUTS_OCT8I(buffer, 0xFFFFFFFF)
 	ASSERT_STR_EQUAL(buffer, "777")
+
+
+	UNSTACK16
+	ret
+#-----------------------
+
+#----------------------
+unittest_sputs_oct4:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_oct4()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_oct4()--------\n")
+
+	#----------  TEST sputs_oct4(0) = "0"
+	TEST_NAME("1")
+	SPUTS_OCT4I(buffer, 0)
+	ASSERT_STR_EQUAL(buffer, "0")
+
+	#----------  TEST sputs_oct4(1) = "1"
+	TEST_NAME("2")
+	SPUTS_OCT4I(buffer, 1)
+	ASSERT_STR_EQUAL(buffer, "1")
+
+	#----------  TEST sputs_oct4(0o10) = "0"
+	TEST_NAME("3")
+	SPUTS_OCT4I(buffer, 0x8)
+	ASSERT_STR_EQUAL(buffer, "0")
+
+	#----------  TEST sputs_oct4(0o77) = "7"
+	TEST_NAME("4")
+	SPUTS_OCT4I(buffer, 0xFFFFFFFF)
+	ASSERT_STR_EQUAL(buffer, "7")
 
 
 	UNSTACK16
