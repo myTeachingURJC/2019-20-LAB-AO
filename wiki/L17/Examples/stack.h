@@ -44,6 +44,30 @@
   ret
 .end_macro
 
+#-------------------------------------------------------
+#-- Crear una pila de 64 bytes
+#-- Espacio para 16 registros (offsets 0 - 56)
+#-- La direccion de retorno se guarda en el offset 60
+#-------------------------------------------------------
+.macro STACK64
+  addi sp, sp, -64
+  sw ra, 60(sp)
+.end_macro
+
+#----------------------------------------
+#-- Liberar la pila de 32 bytes
+#-- Recuperar la direccion de retorno
+#-- RETORNAR DE LA FUNCION!
+#----------------------------------------
+.macro UNSTACK64
+  lw ra, 60(sp)
+  addi sp, sp, 64
+  ret
+.end_macro
+
+
+
+
 #-----------------------------------
 #-- Meter en la pila SOLO 1 registro
 #--   Se gudarda en offset 0
@@ -174,4 +198,48 @@
   lw %reg3, 12(sp)
   lw %reg4, 16(sp)
   lw %reg5, 20(sp)
+.end_macro
+
+#---------------------------------------------------
+#- Meter en la pila TODO los registros estáticos
+#- Offset desde 0x00 - 0x2C
+#- WARNING: Solo es compatible con STACK64!
+#---------------------------------------------------
+.macro STACK64_PUSH_ALL_STATICS
+	sw s0, 0x00(sp)
+	sw s1, 0x04(sp)
+	sw s2, 0x08(sp)
+	sw s3, 0x0C(sp)
+
+	sw s4, 0x10(sp)
+	sw s5, 0x14(sp)
+	sw s6, 0x18(sp)
+	sw s7, 0x1C(sp)
+
+	sw s8, 0x20(sp)
+	sw s9, 0x24(sp)
+	sw s10, 0x28(sp)
+	sw s11, 0x2C(sp)
+.end_macro
+
+#---------------------------------------------------
+#- Recuperar de la pila TODO los registros estáticos
+#- Offset desde 0x00 - 0x2C
+#- WARNING: Solo es compatible con STACK64!
+#---------------------------------------------------
+.macro STACK64_POP_ALL_STATICS
+	lw s0, 0x00(sp)
+	lw s1, 0x04(sp)
+	lw s2, 0x08(sp)
+	lw s3, 0x0C(sp)
+
+	lw s4, 0x10(sp)
+	lw s5, 0x14(sp)
+	lw s6, 0x18(sp)
+	lw s7, 0x1C(sp)
+
+	lw s8, 0x20(sp)
+	lw s9, 0x24(sp)
+	lw s10, 0x28(sp)
+	lw s11, 0x2C(sp)
 .end_macro

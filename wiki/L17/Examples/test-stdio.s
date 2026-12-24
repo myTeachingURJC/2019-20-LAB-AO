@@ -19,9 +19,10 @@ buffer: .space MAX_BUFFER_STR
 	#-----------------------------
 	#-- TESTS UNITARIOS
 	#-----------------------------
-	#jal unittest_sputs_char
-	#jal unittest_sputs
-	#jal unittest_sputs_u32
+
+	jal unittest_sputs_char
+	jal unittest_sputs
+	jal unittest_sputs_u32
 	#jal unittest_sputs_hex32
 	#jal unittest_sputs_hex16
 	#jal unittest_sputs_hex8
@@ -36,7 +37,7 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_sputs_oct16
 	#jal unittest_sputs_oct8
 	#jal unittest_sputs_oct4
-	jal unittest_sputs_num_base
+	#jal unittest_sputs_num_base
 
 
 
@@ -63,7 +64,15 @@ unittest_sputs_char:
   #-- Pruebas unitarias de sputs_char()
   #-------------------------------------------
 
-	STACK16
+	STACK64
+    STACK64_PUSH_ALL_STATICS
+	
+
+	#-- Comprobar los registros estaticos
+	li s0, T_s0
+	li s1, T_s1
+	li s2, T_s2
+	3--- TODO!!!
 
 	TEST_TITTLE("----- sputs_char()--------\n")
 
@@ -85,7 +94,19 @@ unittest_sputs_char:
 	SPUTS_CHARI('3')
 	ASSERT_STR_EQUAL(buffer, "123")
 
-	UNSTACK16
+	#-- Asegurarse que los registros estáticos no han cambiado
+	#-- su valor original
+	TEST_NAME("s0")
+	ASSERT_EQUAL(s0, T_s0)
+
+	TEST_NAME("s1")
+	ASSERT_EQUAL(s1, T_s1)
+
+	TEST_NAME("s2")
+	ASSERT_EQUAL(s2, T_s2)
+
+	STACK64_POP_ALL_STATICS
+	UNSTACK64
 	ret
 #----------------------
 
