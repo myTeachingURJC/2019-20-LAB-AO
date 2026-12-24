@@ -245,6 +245,7 @@ sputs_hex16:
 	.global sputs_hex16
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -269,6 +270,7 @@ sputs_hex16:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -289,6 +291,7 @@ sputs_hex8:
 	.global sputs_hex8
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -313,6 +316,7 @@ sputs_hex8:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -333,6 +337,7 @@ sputs_hex4:
 	.global sputs_hex4
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -357,6 +362,7 @@ sputs_hex4:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -377,6 +383,7 @@ sputs_bin32:
 	.global sputs_bin32
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -401,6 +408,7 @@ sputs_bin32:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -421,6 +429,7 @@ sputs_bin16:
 	.global sputs_bin16
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -445,6 +454,7 @@ sputs_bin16:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -465,6 +475,7 @@ sputs_bin8:
 	.global sputs_bin8
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -489,6 +500,7 @@ sputs_bin8:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -509,6 +521,7 @@ sputs_bin4:
 	.global sputs_bin4
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -533,6 +546,7 @@ sputs_bin4:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -553,6 +567,7 @@ sputs_bin2:
 	.global sputs_bin2
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -577,6 +592,7 @@ sputs_bin2:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -597,6 +613,7 @@ sputs_bin1:
 	.global sputs_bin1
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -621,6 +638,7 @@ sputs_bin1:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -641,6 +659,7 @@ sputs_oct32:
 	.global sputs_oct32
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -665,6 +684,7 @@ sputs_oct32:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -685,6 +705,7 @@ sputs_oct16:
 	.global sputs_oct16
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -709,6 +730,7 @@ sputs_oct16:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -729,6 +751,7 @@ sputs_oct8:
 	.global sputs_oct8
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -753,6 +776,7 @@ sputs_oct8:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -773,6 +797,7 @@ sputs_oct4:
 	.global sputs_oct4
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -797,6 +822,7 @@ sputs_oct4:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
@@ -818,6 +844,7 @@ sputs_num_base:
 	.global sputs_num_base
 
 	STACK16
+	PUSH1(s0)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
@@ -840,9 +867,21 @@ sputs_num_base:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
+	POP1(s0)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
 
 #------------ BCD_get_mask(size) ------------------------------------
 BCD_get_mask:

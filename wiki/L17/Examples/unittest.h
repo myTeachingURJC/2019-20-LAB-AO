@@ -71,3 +71,67 @@
 	li a1, %val2
 	jal assert_equal
 .end_macro
+
+#---------------------------------------------------------
+#-- Asignar valores conocidos a los registros estaticos
+#---------------------------------------------------------
+.macro CHECK_STATICS_REGS_BEGIN
+	li s0, T_s0
+	li s1, T_s1
+	li s2, T_s2
+	li s3, T_s3
+	li s4, T_s4
+	li s5, T_s5
+	li s6, T_s6
+	li s7, T_s7
+	li s8, T_s8
+	li s9, T_s9
+	li s10, T_s10
+	li s11, T_s11
+.end_macro
+
+#------------------------------------------------------------
+#-- Comprobar que los registros estáticos no han cambiado
+#------------------------------------------------------------
+.macro CHECK_STATICS_REGS_END
+	TEST_NAME("s0")
+	ASSERT_EQUAL(s0, T_s0)
+
+	TEST_NAME("s1")
+	ASSERT_EQUAL(s1, T_s1)
+
+	TEST_NAME("s2")
+	ASSERT_EQUAL(s2, T_s2)
+
+	TEST_NAME("s3")
+	ASSERT_EQUAL(s3, T_s3)
+
+
+	TEST_NAME("s4")
+	ASSERT_EQUAL(s4, T_s4)
+
+	TEST_NAME("s5")
+	ASSERT_EQUAL(s5, T_s5)
+
+	TEST_NAME("s6")
+	ASSERT_EQUAL(s6, T_s6)
+
+	TEST_NAME("s7")
+	ASSERT_EQUAL(s7, T_s7)
+
+
+	TEST_NAME("s8")
+	ASSERT_EQUAL(s8, T_s8)
+
+	TEST_NAME("s9")
+	ASSERT_EQUAL(s9, T_s9)
+
+	TEST_NAME("s10")
+	ASSERT_EQUAL(s10, T_s10)
+
+	TEST_NAME("s11")
+	ASSERT_EQUAL(s11, T_s11)
+
+
+.end_macro
+
