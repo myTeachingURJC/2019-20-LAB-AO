@@ -34,6 +34,8 @@ buffer_bcd: .space MAX_BCD_BUFFER
 	jal unittest_unpackedBCD_to_string
 	jal unittest_unpackedBCD_skip_leading_0s
 	jal unittest_u32_to_unpackedBCD
+	jal unittest_BCD_get_digit_size
+
 
     #-- Terminar
     EXIT
@@ -390,3 +392,110 @@ unittest_u32_to_unpackedBCD:
 	ret
 #-----------------------------
 
+#-----------------------------
+unittest_BCD_get_digit_size:
+	.text
+
+	STACK16
+
+	TEST_TITTLE("----- unittest_BCD_get_digit_size()--------\n")
+
+    #-- BCD_get_digit_size(base)
+
+    #--- Casos no posibles. En ese caso se asume sistema binario
+	#-- BCD_get_digit_size(0) = 1
+	TEST_NAME("1")
+	BCD_GET_DIGIT_SIZE(0)
+	ASSERT_EQUAL(a0, 1)
+
+	#-- BCD_get_digit_size(1) = 1
+	TEST_NAME("2")
+	BCD_GET_DIGIT_SIZE(1)
+	ASSERT_EQUAL(a0, 1)
+
+    #---- Casos normales
+	#-- BCD_get_digit_size(2) = 1
+	TEST_NAME("3")
+	BCD_GET_DIGIT_SIZE(2)
+	ASSERT_EQUAL(a0, 1)
+
+	#-- BCD_get_digit_size(3) = 2
+	TEST_NAME("4")
+	BCD_GET_DIGIT_SIZE(3)
+	ASSERT_EQUAL(a0, 2)
+
+	#-- BCD_get_digit_size(4) = 2
+	TEST_NAME("5")
+	BCD_GET_DIGIT_SIZE(4)
+	ASSERT_EQUAL(a0, 2)
+
+	#-- BCD_get_digit_size(5) = 3
+	TEST_NAME("6")
+	BCD_GET_DIGIT_SIZE(5)
+	ASSERT_EQUAL(a0, 3)
+
+	#-- BCD_get_digit_size(6) = 3
+	TEST_NAME("7")
+	BCD_GET_DIGIT_SIZE(6)
+	ASSERT_EQUAL(a0, 3)
+
+	#-- BCD_get_digit_size(7) = 3
+	TEST_NAME("8")
+	BCD_GET_DIGIT_SIZE(7)
+	ASSERT_EQUAL(a0, 3)
+
+	#-- BCD_get_digit_size(8) = 3
+	TEST_NAME("9")
+	BCD_GET_DIGIT_SIZE(8)
+	ASSERT_EQUAL(a0, 3)
+
+	#-- BCD_get_digit_size(9) = 4
+	TEST_NAME("10")
+	BCD_GET_DIGIT_SIZE(9)
+	ASSERT_EQUAL(a0, 4)
+
+	#-- BCD_get_digit_size(10) = 4
+	TEST_NAME("11")
+	BCD_GET_DIGIT_SIZE(10)
+	ASSERT_EQUAL(a0, 4)
+
+	#-- BCD_get_digit_size(11) = 4
+	TEST_NAME("12")
+	BCD_GET_DIGIT_SIZE(11)
+	ASSERT_EQUAL(a0, 4)
+
+	#-- BCD_get_digit_size(12) = 4
+	TEST_NAME("13")
+	BCD_GET_DIGIT_SIZE(12)
+	ASSERT_EQUAL(a0, 4)
+
+	#-- BCD_get_digit_size(13) = 4
+	TEST_NAME("14")
+	BCD_GET_DIGIT_SIZE(13)
+	ASSERT_EQUAL(a0, 4)
+
+	#-- BCD_get_digit_size(14) = 4
+	TEST_NAME("15")
+	BCD_GET_DIGIT_SIZE(14)
+	ASSERT_EQUAL(a0, 4)
+
+	#-- BCD_get_digit_size(15) = 4
+	TEST_NAME("16")
+	BCD_GET_DIGIT_SIZE(15)
+	ASSERT_EQUAL(a0, 4)
+
+	#-- BCD_get_digit_size(16) = 4
+	TEST_NAME("17")
+	BCD_GET_DIGIT_SIZE(16)
+	ASSERT_EQUAL(a0, 4)
+
+	#---- Comprobar valores altos. El resultado debe ser el mismo
+	#---- que truncados a 5 bits
+	#-- BCD_get_digit_size(0xFFFFFFFF) = 4
+	TEST_NAME("18")
+	BCD_GET_DIGIT_SIZE(0xFFFFFFFF)
+	ASSERT_EQUAL(a0, 4)
+
+	UNSTACK16
+	ret
+#-----------------------------

@@ -248,11 +248,20 @@ msg: .string %str
   jal sputs_oct4
 .end_macro
 
-#------------------------ BCD_GET_DIGIT_SIZE ------------
-.macro BCD_GET_DIGIT_SIZE(%size)
-  li a0, %size
-	jal BCD_get_digit_size
+#---------------------- SPUTS_NUM_BASE -----------------
+.macro SPUTS_NUM_BASEI(%buffer, %num, %base)
+  la a0, %buffer
+  li a1, %num
+  li a2, %base
+  jal sputs_num_base
 .end_macro
+
+.macro SPUTS_NUM_BASEI(%num, %base)
+  li a1, %num
+  li a2, %base
+  jal sputs_num_base
+.end_macro
+
 
 #------------------------ BCD_GET_NUMBER_OF_DIGITIS ------------
 .macro BCD_GET_NUMBER_OF_DIGITS(%num_size, %dig_size) 

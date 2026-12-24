@@ -3,6 +3,7 @@
 #----------------------------------------------
 	.include "so.h"
 	.include "stdio.h"
+	.include "bcd.h"
 	.include "unittest.h"
 	.include "stack.h"
 
@@ -34,7 +35,8 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_sputs_oct32
 	#jal unittest_sputs_oct16
 	#jal unittest_sputs_oct8
-	jal unittest_sputs_oct4
+	#jal unittest_sputs_oct4
+	jal unittest_sputs_num_base
 
 
 
@@ -752,6 +754,38 @@ unittest_sputs_oct4:
 	TEST_NAME("4")
 	SPUTS_OCT4I(buffer, 0xFFFFFFFF)
 	ASSERT_STR_EQUAL(buffer, "7")
+
+
+	UNSTACK16
+	ret
+#-----------------------
+
+#----------------------
+unittest_sputs_num_base:
+	#-------------------------------------------
+	#-- Pruebas unitarias de sputs_num_base()
+	#-------------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- sputs_num_base()--------\n")
+
+    #------------- PRUEBAS EN BASE 2 (BINARIA)
+	#----------  TEST sputs_num(0xAAFF55F0) 
+	#----------       = "10101010111111110101010111110000"
+	TEST_NAME("1")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, 2)
+	ASSERT_STR_EQUAL(buffer, "10101010111111110101010111110000")
+
+	#----------  TEST sputs_hex32(1) = "00000000000000000000000000000001"
+	TEST_NAME("2")
+	SPUTS_NUM_BASEI(buffer, 1, 2)
+	ASSERT_STR_EQUAL(buffer, "00000000000000000000000000000001")
+
+    #-------------- PRUEBAS EN BASE 3 (TERNARIA)
+	#----------  TEST sputs_num(0xDA) = "000000DA"
+	TEST_NAME("3")
+	SPUTS_NUM_BASEI(buffer, 0xDA, 16)
+	ASSERT_STR_EQUAL(buffer, "000000DA")
 
 
 	UNSTACK16

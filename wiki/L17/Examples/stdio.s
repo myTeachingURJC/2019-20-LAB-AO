@@ -797,7 +797,48 @@ sputs_oct4:
 	ret
 #-------------------------------------------------------------
 
+#------------ sputs_num_base(buffer, num, base) -------------------------
+sputs_num_base:
+	#-----------------------------------------------------------------------
+	#-- sputs_num_base(buffer_str, num, base): Imprimir un numero entero sin signo de
+	#--     32 bits en un buffer, en la base indicada
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Buffer donde imprimir la cadena
+	#--   -a1: Numero entero sin signo
+	#--   -a2: Base (2-16): Base en la que expresar el resultado
+	#--
+	#-- SALIDAS: 
+	#--   -a0: Puntero al final de la cadena
+	#-----------------------------------------------------------------------
+	.global sputs_num_base
 
+	STACK16
+
+	#-- s0: Puntero al buffer
+	mv s0, a0
+	
+	#-- t0: Numero entero a imprimir
+	mv t0, a1
+
+	#------------- Convertir numero a BCD
+	la a0, buffer_bcd
+	
+	#-- Tamaño en digitos bcd: El máximo: 32
+	li a1, 32                  #-- Tamaño en digitos bcd
+	mv a3, a2                  #-- Base
+	mv a2, t0                  #-- Numero a convertir
+	jal u32_to_unpackedBCD
+
+	# -------- Convertir BCD a cadena
+	mv a0, s0            #-- Buffer str
+	la a1, buffer_bcd    #-- Buffer bcd
+	jal unpackedBCD_to_string
+	#-- a0: Puntero al final de la cadena
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
 
 #------------ BCD_get_mask(size) ------------------------------------
 BCD_get_mask:
@@ -846,87 +887,7 @@ BCD_get_mask:
 	ret									
 #----------------------------------------- 
 
-#------------ BCD_get_digit_size(base) -----------------------
-BCD_get_digit_size:
-  #-----------------------------------------------------------------------
-  #-- BCD_get_digit_size(base): 
-  #--    Obtener el tamaño en bits de un digito BCD
-  #-- 
-  #-- ENTRADA:
-  #--   - a0 (base): Base de impresion (2, 4, 8, 16)
-  #-- SALIDA:
-  #--   - a0: Tamaño en bits del digito BCD
-  #-----------------------------------------------------------------------
-  #-- BCD_get_digit_size(2) = 1
-  #-- BCD_get_digit_size(4) = 2
-  #-- BCD_get_digit_size(8) = 3
-  #-- BCD_get_digit_size(16) = 4
-  #-- BCD_get_digit_size(resto) = 0
-  .global BCD_get_digit_size
 
-     #-- Tabla de conversion
-	 #-- | Base   | Tamaño |
-	 #-- |--------|--------|
-	 #-- | 2      | 1      |
-	 #-- | 4      | 2      |
-	 #-- | 8      | 3      |
-	 #-- | 16     | 4      |	
-
-	 #-- Si dividimos la base entre 2, la tabla queda asi:
-	 #-- | Base/2 | Tamaño |
-	 #-- |--------|--------|
-	 #-- | 1      | 1      |
-	 #-- | 2      | 2      |
-	 #-- | 4      | 3      |
-	 #-- | 8      | 4      |
-
-	 #-- Tabla de 9 posiciones:
-	 #-- | Pos | Base/2 | Tamaño |
-	 #-- |-----|--------|--------|
-	 #-- | 0   | x      | 0      |
-	 #-- | 1   | 1      | 1      |
-	 #-- | 2   | 2      | 2      |
-	 #-- | 3   | x      | 0      |
-	 #-- | 4   | 4      | 3      |
-	 #-- | 5   | x      | 0      |
-	 #-- | 6   | x      | 0      |
-	 #-- | 7   | x      | 0      |
-	 #-- | 8   | 8      | 4      |
-
-	.data
-  _digit_size_table:
-    #-- Pos: 0, 1, 2, 3, 4, 5, 6, 7, 8
-	   .byte 0, 1, 2, 0, 3, 0, 0, 0, 4
-	.text
-
-	#-- Dividir la base entre 2
-	srli a0, a0, 1
-
-	#-- Si base < 9, Leer valor de la tabla
-	li t0, 9
-	blt a0, t0, _get_from_table
-
-	#-- Es mayor a 8, devolver 0
-	li t1, 0
-	j BCD_get_digit_size_end
-
-	#-- Leer el valor de la tabla
-  _get_from_table:
-
-	#-- Obtener la direccion base
-	la t0, _digit_size_table
-
-	#-- Dir = base + offset (a0)
-	add t0, t0, a0
-
-	#-- Leer el valor de la tabla
-	lbu t1, 0(t0)
-
-  BCD_get_digit_size_end:
-    mv a0, t1
-	ret
-
-#-------------------------------------------------------------
 
 #------------ BCD_get_number_of_digits(num_size, dig_size) ---
 BCD_get_number_of_digits:

@@ -253,8 +253,145 @@ u32_to_unpackedBCD:
 	ret
 #--------------------------------------------------------------------
 
+#------------ BCD_get_digit_size(base) -----------------------
+BCD_get_digit_size:
+  #-----------------------------------------------------------------------
+  #-- BCD_get_digit_size(base): 
+  #--    Obtener el tamaño en bits de un digito BCD
+  #-- 
+  #-- ENTRADA:
+  #--   - a0 (base): Base (2-16)
+  #-- SALIDA:
+  #--   - a0: Tamaño en bits del digito BCD
+  #-----------------------------------------------------------------------
+  #-- BCD_get_digit_size(2) = 1
+  #-- BCD_get_digit_size(3) = 2
+  #-- BCD_get_digit_size(4) = 2
+  #-- BCD_get_digit_size(5) = 3
+  #-- BCD_get_digit_size(6) = 3
+  #-- BCD_get_digit_size(7) = 3
+  #-- BCD_get_digit_size(8) = 3
+  #-- BCD_get_digit_size(9) = 4
+  #-- ...
+  #-- BCD_get_digit_size(16) = 4
+  .global BCD_get_digit_size
 
+	.text
+
+	#-- Poner a 0 los bits de mayor peso. Solo se dejan como estan los
+	#-- 5 bits de menor peso
+	andi a0, a0, 0x1F
+
+	#-- t0: salida: Tamaño en bits
+	#-- Por defecto, t0 = 4
+	li t0, 4
+
+	#-- Si base > 8, --> n = 4
+    li t1, 8
+	bgt a0, t1, BCD_get_digit_size_end
+
+	#-- Si base > 4 --> n = 3
+	li t0, 3  # n
+	li t1, 4
+	bgt a0, t1, BCD_get_digit_size_end
+
+	#-- Si base > 2 --> n = 2
+	li t0, 2  # n
+	li t1, 2
+	bgt a0, t1, BCD_get_digit_size_end
+
+	#-- En el resto de casos, n = 1
+	li t0, 1
+
+  BCD_get_digit_size_end:
+	#-- Actualizar salida
+    mv a0, t0
+	ret
+
+#-------------------------------------------------------------
 
 
 #------------------------------------------------------
 #-- Funciones anteriores, pendientes de clasificar 
+
+#------------ BCD_get_digit_size(base) -----------------------
+BCD_get_digit_size2:
+  #-----------------------------------------------------------------------
+  #-- BCD_get_digit_size(base): 
+  #--    Obtener el tamaño en bits de un digito BCD
+  #-- 
+  #-- ENTRADA:
+  #--   - a0 (base): Base de impresion (2, 4, 8, 16)
+  #-- SALIDA:
+  #--   - a0: Tamaño en bits del digito BCD
+  #-----------------------------------------------------------------------
+  #-- BCD_get_digit_size(2) = 1
+  #-- BCD_get_digit_size(4) = 2
+  #-- BCD_get_digit_size(8) = 3
+  #-- BCD_get_digit_size(16) = 4
+  #-- BCD_get_digit_size(resto) = 0
+  .global BCD_get_digit_size2
+
+     #-- Tabla de conversion
+	 #-- | Base   | Tamaño |
+	 #-- |--------|--------|
+	 #-- | 2      | 1      |
+	 #-- | 4      | 2      |
+	 #-- | 8      | 3      |
+	 #-- | 16     | 4      |	
+
+	 #-- Si dividimos la base entre 2, la tabla queda asi:
+	 #-- | Base/2 | Tamaño |
+	 #-- |--------|--------|
+	 #-- | 1      | 1      |
+	 #-- | 2      | 2      |
+	 #-- | 4      | 3      |
+	 #-- | 8      | 4      |
+
+	 #-- Tabla de 9 posiciones:
+	 #-- | Pos | Base/2 | Tamaño |
+	 #-- |-----|--------|--------|
+	 #-- | 0   | x      | 0      |
+	 #-- | 1   | 1      | 1      |
+	 #-- | 2   | 2      | 2      |
+	 #-- | 3   | x      | 0      |
+	 #-- | 4   | 4      | 3      |
+	 #-- | 5   | x      | 0      |
+	 #-- | 6   | x      | 0      |
+	 #-- | 7   | x      | 0      |
+	 #-- | 8   | 8      | 4      |
+
+	.data
+  _digit_size_table:
+    #-- Pos: 0, 1, 2, 3, 4, 5, 6, 7, 8
+	   .byte 0, 1, 2, 0, 3, 0, 0, 0, 4
+	.text
+
+	#-- Dividir la base entre 2
+	srli a0, a0, 1
+
+	#-- Si base < 9, Leer valor de la tabla
+	li t0, 9
+	blt a0, t0, _get_from_table
+
+	#-- Es mayor a 8, devolver 0
+	li t1, 0
+	j BCD_get_digit_size_end2
+
+	#-- Leer el valor de la tabla
+  _get_from_table:
+
+	#-- Obtener la direccion base
+	la t0, _digit_size_table
+
+	#-- Dir = base + offset (a0)
+	add t0, t0, a0
+
+	#-- Leer el valor de la tabla
+	lbu t1, 0(t0)
+
+  BCD_get_digit_size_end2:
+    mv a0, t1
+	ret
+
+#-------------------------------------------------------------

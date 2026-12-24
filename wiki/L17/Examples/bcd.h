@@ -76,3 +76,9 @@
   jal u32_to_unpackedBCD
 .end_macro
 
+#------------------------ BCD_GET_DIGIT_SIZE ------------
+.macro BCD_GET_DIGIT_SIZE(%size)
+  li a0, %size
+	jal BCD_get_digit_size
+.end_macro
+
