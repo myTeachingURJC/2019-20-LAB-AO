@@ -3,29 +3,30 @@
     .include "stdio.h"
     .include "so.h"
 
-#-------------------------------------------------
-#-- assert_str_equal(str1, str2)
-#--
-#-- Asegurarse que las dos cadenas str1 y str2
-#-- son iguales. Si NO lo son, se aborta el test
-#--
-#-- ENTRADAS:
-#--   - a0 (str1): Puntero a cadena 1
-#--   - a1 (str2): Puntero a cadena 2
-#-- SALIDA:
-#--   - Ninguna
-#-------------------------------------------------
+#------------ assert_str_equal --------------------------------------
+assert_str_equal:
+	#-------------------------------------------------
+	#-- assert_str_equal(str1, str2)
+	#--
+	#-- Asegurarse que las dos cadenas str1 y str2
+	#-- son iguales. Si NO lo son, se aborta el test
+	#--
+	#-- ENTRADAS:
+	#--   - a0 (str1): Puntero a cadena 1
+	#--   - a1 (str2): Puntero a cadena 2
+	#-- SALIDA:
+	#--   - Ninguna
+	#-------------------------------------------------
 	.data
-result_ok:   .string "OK!\n"
-result_fail: .string "FAIL!\n"
-msg_abort:   .string "ABORT!\n"
-real_cad:    .string "  * Cadena generada: "
-expect_cad:  .string "  * Cadena esperada: "
+ result_ok:   .string "OK!\n"
+ result_fail: .string "FAIL!\n"
+ msg_abort:   .string "ABORT!\n"
+ real_cad:    .string "  * Cadena generada: "
+ expect_cad:  .string "  * Cadena esperada: "
 
 
 	.text
-.global assert_str_equal
-assert_str_equal:
+    .global assert_str_equal
 
 	STACK16
 	PUSH2(s0, s1)
@@ -80,22 +81,23 @@ assert_str_equal:
  assert_str_equal_end:
 	POP2(s0, s1)
 	UNSTACK16
-
-
 #-------------------------------------------------
-#-- assert_equal(val1, val2)
-#--
-#-- Asegurarse que los dos numeros son iguales
-#-- Si NO lo son, se aborta el test
-#--
-#-- ENTRADAS:
-#--   - a0 (val1): Valor 1: Valor devuelto
-#--   - a1 (val2): Valor 2: Valor esperado
-#-- SALIDA:
-#--   - Ninguna
-#-------------------------------------------------
-.global assert_equal
+
+#------------ assert_equal(val1, val2) ------------------------------
 assert_equal:
+	#-------------------------------------------------
+	#-- assert_equal(val1, val2)
+	#--
+	#-- Asegurarse que los dos numeros son iguales
+	#-- Si NO lo son, se aborta el test
+	#--
+	#-- ENTRADAS:
+	#--   - a0 (val1): Valor 1: Valor devuelto
+	#--   - a1 (val2): Valor 2: Valor esperado
+	#-- SALIDA:
+	#--   - Ninguna
+	#-------------------------------------------------
+	.global assert_equal
 
 	STACK16
 	PUSH2(s0, s1)
@@ -133,29 +135,28 @@ assert_equal:
 	PUTSL(msg_abort)
 	EXIT
 
-assert_equal_end:
+ assert_equal_end:
 	POP2(s0, s1)
 	UNSTACK16
-
-ret
-
-
-
 #--------------------------------------------
-#-- cmpstr(str1, str2)
-#--
-#-- Comparar dos cadenas
-#--
-#-- ENTRADA:
-#--   - a0 (str1): Puntero a cadena 1
-#--   - a1 (str2): Puntero a cadena 2
-#--
-#-- SALIDA:
-#--   - a0: Resultado de la comparacion
-#--     - 0: NO son iguales
-#--     - 1: Son iguales
-#---------------------------------------------
+
+
+#------------ cmpstr(str1, str2) -------------
 cmpstr:
+	#--------------------------------------------
+	#-- cmpstr(str1, str2)
+	#--
+	#-- Comparar dos cadenas
+	#--
+	#-- ENTRADA:
+	#--   - a0 (str1): Puntero a cadena 1
+	#--   - a1 (str2): Puntero a cadena 2
+	#--
+	#-- SALIDA:
+	#--   - a0: Resultado de la comparacion
+	#--     - 0: NO son iguales
+	#--     - 1: Son iguales
+	#---------------------------------------------
 
  cmpstr_next:
 	#-- Leer caracteres fuente y destino
@@ -189,4 +190,5 @@ cmpstr:
 
  cmpstr_end:
 	ret
+#--------------------------------------------------
 
