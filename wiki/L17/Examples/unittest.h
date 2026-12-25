@@ -54,7 +54,7 @@
 	.data
 msg_success:
 	.ascii "----------------------------------------\n"
-	.ascii "----   TEST FINALIZADO CON EXITO!\n"
+	.ascii "----   TESTS FINALIZADOS CON EXITO!\n"
 	.string "----------------------------------------\n\n"
 
 	.text

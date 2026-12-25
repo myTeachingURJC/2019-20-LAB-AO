@@ -20,23 +20,23 @@ buffer: .space MAX_BUFFER_STR
 	#-- TESTS UNITARIOS
 	#-----------------------------
 
-	#jal unittest_sputs_char
-	#jal unittest_sputs
-	#jal unittest_sputs_u32
-	#jal unittest_sputs_hex32
-	#jal unittest_sputs_hex16
-	#jal unittest_sputs_hex8
-	#jal unittest_sputs_hex4
-	#jal unittest_sputs_bin32
-	#jal unittest_sputs_bin16
-	#jal unittest_sputs_bin8
-	#jal unittest_sputs_bin4
-	#jal unittest_sputs_bin2
-	#jal unittest_sputs_bin1
-	#jal unittest_sputs_oct32
-	#jal unittest_sputs_oct16
-	#jal unittest_sputs_oct8
-	#jal unittest_sputs_oct4
+	jal unittest_sputs_char
+	jal unittest_sputs
+	jal unittest_sputs_u32
+	jal unittest_sputs_hex32
+	jal unittest_sputs_hex16
+	jal unittest_sputs_hex8
+	jal unittest_sputs_hex4
+	jal unittest_sputs_bin32
+	jal unittest_sputs_bin16
+	jal unittest_sputs_bin8
+	jal unittest_sputs_bin4
+	jal unittest_sputs_bin2
+	jal unittest_sputs_bin1
+	jal unittest_sputs_oct32
+	jal unittest_sputs_oct16
+	jal unittest_sputs_oct8
+	jal unittest_sputs_oct4
 	jal unittest_sputs_num_base
 
 
@@ -54,6 +54,9 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_BCD_set_digit
 	#jal unittest_sputs_uint
 
+	#-- Indicar que test OK
+	TEST_SUCCESS
+
 	#-- Terminar
 	EXIT
 
@@ -66,12 +69,10 @@ unittest_sputs_char:
 
 	STACK64
     STACK64_PUSH_ALL_STATICS
-	
-	#-- Comprobar los registros estaticos: Comienzo
 	CHECK_STATICS_REGS_BEGIN
-	
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_char()--------\n")
+	TEST_TITTLE_BIG("sputs_char()")
 
 	#------- Impresion de un caracter
 	TEST_NAME("1")
@@ -91,12 +92,12 @@ unittest_sputs_char:
 	SPUTS_CHARI('3')
 	ASSERT_STR_EQUAL(buffer, "123")
 
-	#-- Comprobacion de los registros estaticos
-	CHECK_STATICS_REGS_END
 
+
+	CHECK_SP_END(0x38)
+	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #----------------------
 
 #----------------------
@@ -105,10 +106,11 @@ unittest_sputs:
 	#-- Pruebas unitarias de sputs()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs()--------\n")
+	TEST_TITTLE_BIG("sputs()")
 
 	#-- Imprimir una cadena vacia
 	TEST_NAME("1")
@@ -149,10 +151,10 @@ unittest_sputs:
 	SPUTS_CHARI('*')
 	ASSERT_STR_EQUAL(buffer, "HOLA*")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #----------------------
 
 #----------------------
@@ -161,10 +163,11 @@ unittest_sputs_u32:
 	#-- Pruebas unitarias de sputs_u32()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_u32()--------\n")
+	TEST_TITTLE_BIG("sputs_u32()")
 
 	#----------  TEST sputs_u32(0) = "0"
 	TEST_NAME("1")
@@ -201,10 +204,10 @@ unittest_sputs_u32:
 	SPUTS_U32I(buffer, 1234567890)
 	ASSERT_STR_EQUAL(buffer, "1234567890")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -213,10 +216,11 @@ unittest_sputs_hex32:
 	#-- Pruebas unitarias de sputs_hex32()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_hex32()--------\n")
+	TEST_TITTLE_BIG("sputs_hex32()")
 
 	#----------  TEST sputs_hex32(0) = "00000000"
 	TEST_NAME("1")
@@ -243,10 +247,10 @@ unittest_sputs_hex32:
 	SPUTS_HEX32I(buffer, 0xBEBECAFE)
 	ASSERT_STR_EQUAL(buffer, "BEBECAFE")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -255,10 +259,11 @@ unittest_sputs_hex16:
 	#-- Pruebas unitarias de sputs_hex16()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_hex16()--------\n")
+	TEST_TITTLE_BIG("sputs_hex16()")
 
 	#----------  TEST sputs_hex16(0) = "0000"
 	TEST_NAME("1")
@@ -285,10 +290,10 @@ unittest_sputs_hex16:
 	SPUTS_HEX16I(buffer, 0xCAFE)
 	ASSERT_STR_EQUAL(buffer, "CAFE")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -297,10 +302,11 @@ unittest_sputs_hex8:
 	#-- Pruebas unitarias de sputs_hex8()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_hex8()--------\n")
+	TEST_TITTLE_BIG("sputs_hex8()")
 
 	#----------  TEST sputs_hex8(0) = "00"
 	TEST_NAME("1")
@@ -327,10 +333,10 @@ unittest_sputs_hex8:
 	SPUTS_HEX8I(buffer, 0xDABA)
 	ASSERT_STR_EQUAL(buffer, "BA")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -339,10 +345,11 @@ unittest_sputs_hex4:
 	#-- Pruebas unitarias de sputs_hex4()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_hex4()--------\n")
+	TEST_TITTLE_BIG("sputs_hex4()")
 
 	#----------  TEST sputs_hex4(0) = "0"
 	TEST_NAME("1")
@@ -364,10 +371,10 @@ unittest_sputs_hex4:
 	SPUTS_HEX4I(buffer, 0xCAFE)
 	ASSERT_STR_EQUAL(buffer, "E")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -376,10 +383,11 @@ unittest_sputs_bin32:
 	#-- Pruebas unitarias de sputs_bin32()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_bin32()--------\n")
+	TEST_TITTLE_BIG("sputs_bin32()")
 
 	#----------  TEST sputs_bin32(0) = "00000000000000000000000000000000"
 	TEST_NAME("1")
@@ -411,10 +419,10 @@ unittest_sputs_bin32:
 	SPUTS_BIN32I(buffer, 0xFFFFFFFF)
 	ASSERT_STR_EQUAL(buffer, "11111111111111111111111111111111")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -423,10 +431,11 @@ unittest_sputs_bin16:
 	#-- Pruebas unitarias de sputs_bin16()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_bin16()--------\n")
+	TEST_TITTLE_BIG("sputs_bin16()")
 
 	#----------  TEST sputs_bin16(0) = "0000000000000000"
 	TEST_NAME("1")
@@ -458,10 +467,10 @@ unittest_sputs_bin16:
 	SPUTS_BIN16I(buffer, 0xFFFFFFFF)
 	ASSERT_STR_EQUAL(buffer, "1111111111111111")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -470,10 +479,11 @@ unittest_sputs_bin8:
 	#-- Pruebas unitarias de sputs_bin8()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_bin8()--------\n")
+	TEST_TITTLE_BIG("sputs_bin8()")
 
 	#----------  TEST sputs_bin8(0) = "00000000"
 	TEST_NAME("1")
@@ -500,10 +510,10 @@ unittest_sputs_bin8:
 	SPUTS_BIN8I(buffer, 0xFFFFFFFF)
 	ASSERT_STR_EQUAL(buffer, "11111111")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -512,10 +522,11 @@ unittest_sputs_bin4:
 	#-- Pruebas unitarias de sputs_bin4()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_bin4()--------\n")
+	TEST_TITTLE_BIG("sputs_bin4()")
 
 	#----------  TEST sputs_bin4(0) = "0000"
 	TEST_NAME("1")
@@ -542,10 +553,10 @@ unittest_sputs_bin4:
 	SPUTS_BIN4I(buffer, 0xFFFFFFFF)
 	ASSERT_STR_EQUAL(buffer, "1111")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -554,10 +565,11 @@ unittest_sputs_bin2:
 	#-- Pruebas unitarias de sputs_bin2()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_bin2()--------\n")
+	TEST_TITTLE_BIG("sputs_bin2()")
 
 	#----------  TEST sputs_bin2(0) = "00"
 	TEST_NAME("1")
@@ -584,10 +596,10 @@ unittest_sputs_bin2:
 	SPUTS_BIN2I(buffer, 0xFFFFFFFF)
 	ASSERT_STR_EQUAL(buffer, "11")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -596,10 +608,11 @@ unittest_sputs_bin1:
 	#-- Pruebas unitarias de sputs_bin1()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_bin1()--------\n")
+	TEST_TITTLE_BIG("sputs_bin1()")
 
 	#----------  TEST sputs_bin1(0) = "0"
 	TEST_NAME("1")
@@ -616,10 +629,10 @@ unittest_sputs_bin1:
 	SPUTS_BIN1I(buffer, 0xF)
 	ASSERT_STR_EQUAL(buffer, "1")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -628,10 +641,11 @@ unittest_sputs_oct32:
 	#-- Pruebas unitarias de sputs_oct32()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_oct32()--------\n")
+	TEST_TITTLE_BIG("sputs_oct32()")
 
 	#----------  TEST sputs_oct32(0) = "00000000000"
 	TEST_NAME("1")
@@ -683,10 +697,10 @@ unittest_sputs_oct32:
 	SPUTS_OCT32I(buffer, 0xFFFFFFFF)
 	ASSERT_STR_EQUAL(buffer, "37777777777")
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -695,10 +709,11 @@ unittest_sputs_oct16:
 	#-- Pruebas unitarias de sputs_oct16()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_oct16()--------\n")
+	TEST_TITTLE_BIG("sputs_oct16()")
 
 	#----------  TEST sputs_oct16(0) = "000000"
 	TEST_NAME("1")
@@ -741,10 +756,10 @@ unittest_sputs_oct16:
 	ASSERT_STR_EQUAL(buffer, "777777")
 
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -753,10 +768,11 @@ unittest_sputs_oct8:
 	#-- Pruebas unitarias de sputs_oct8()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_oct8()--------\n")
+	TEST_TITTLE_BIG("sputs_oct8()")
 
 	#----------  TEST sputs_oct8(0) = "000"
 	TEST_NAME("1")
@@ -789,10 +805,10 @@ unittest_sputs_oct8:
 	ASSERT_STR_EQUAL(buffer, "777")
 
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -801,10 +817,12 @@ unittest_sputs_oct4:
 	#-- Pruebas unitarias de sputs_oct4()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_oct4()--------\n")
+
+	TEST_TITTLE_BIG("sputs_oct4()")
 
 	#----------  TEST sputs_oct4(0) = "0"
 	TEST_NAME("1")
@@ -827,10 +845,10 @@ unittest_sputs_oct4:
 	ASSERT_STR_EQUAL(buffer, "7")
 
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 #----------------------
@@ -839,10 +857,11 @@ unittest_sputs_num_base:
 	#-- Pruebas unitarias de sputs_num_base()
 	#-------------------------------------------
 	STACK64
-	STACK64_PUSH_ALL_STATICS
+    STACK64_PUSH_ALL_STATICS
 	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- sputs_num_base()--------\n")
+	TEST_TITTLE_BIG("sputs_num_base()")
 
     #------------- PRUEBAS EN BASE 2 (BINARIA)
 	#----------  TEST sputs_num_base(0xAAFF55F0,2) 
@@ -1132,10 +1151,10 @@ unittest_sputs_num_base:
 	ASSERT_STR_EQUAL(buffer, "FFFFFFFF")
 
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
-	ret
 #-----------------------
 
 
@@ -1147,12 +1166,8 @@ unittest_sputs_num_base:
 
 
 
-
+#-------------------------------------------------------
 #------------- Pruebas antiguas
-
-
-
-
 
 #-----------------------------
 unittest_sputs_number_base_bin:
@@ -1571,7 +1586,6 @@ unittest_sputs_number_base_hex:
 	UNSTACK16
 #-----------------------------
 
-
 #-----------------------------
 unittest_BCD_set_digit:
 	STACK16
@@ -1620,7 +1634,6 @@ unittest_BCD_set_digit:
 
 	UNSTACK16
 #-----------------------------
-
 
 #-----------------------------
 unittest_sputs_uint:
