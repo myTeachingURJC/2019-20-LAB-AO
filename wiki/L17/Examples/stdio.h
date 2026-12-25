@@ -263,28 +263,7 @@ msg: .string %str
 .end_macro
 
 
-#------------------------ BCD_GET_NUMBER_OF_DIGITIS ------------
-.macro BCD_GET_NUMBER_OF_DIGITS(%num_size, %dig_size) 
-  li a0, %num_size
-  li a1, %dig_size
-  jal BCD_get_number_of_digits
-.end_macro  
 
-
-#------------ BCD_GET_DIGIT_POS(ndig, size) -------------------
-.macro BCD_GET_DIGIT_POS(%ndig, %size)
-  li a0, %ndig
-  li a1, %size
-  jal BCD_get_digit_pos
-.end_macro
-
-#------------ BCD_GET_DIGIT(value, ndig, dig_size) ------------
-.macro BCD_GET_DIGIT(%value, %ndig, %dig_size)
-  li a0, %value
-  li a1, %ndig
-  li a2, %dig_size
-  jal BCD_get_digit
-.end_macro
 
 #------------ SPUTS_NUMBER_BASE(buffer, num, num_size, base) ------------
 .macro SPUTS_NUMBER_BASE(%buffer, %num, %num_size, %base)
@@ -295,10 +274,3 @@ msg: .string %str
   jal sputs_number_base
 .end_macro
 
-#------------ BCD_SET_DIGIT(value, ndig, bcd) ---------
-.macro BCD_SET_DIGIT(%value, %ndig, %bcd)
-  li a0, %value
-  li a1, %ndig
-  li a2, %bcd
-  jal BCD_set_digit
-.end_macro

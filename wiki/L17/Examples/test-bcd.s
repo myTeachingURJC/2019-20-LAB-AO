@@ -30,11 +30,11 @@ buffer_bcd: .space MAX_BCD_BUFFER
     #-------------------------
     #-- TESTS UNITARIOS
     #-------------------------
-    #jal unittest_BCD_to_ascii
-	#jal unittest_unpackedBCD_to_string
-	#jal unittest_unpackedBCD_skip_leading_0s
-	#jal unittest_u32_to_unpackedBCD
-	#jal unittest_BCD_get_digit_size
+    jal unittest_BCD_to_ascii
+	jal unittest_unpackedBCD_to_string
+	jal unittest_unpackedBCD_skip_leading_0s
+	jal unittest_u32_to_unpackedBCD
+	jal unittest_BCD_get_digit_size
 	jal unittest_BCD_get_max_digits
 
 
@@ -602,4 +602,339 @@ unittest_BCD_get_max_digits:
 
 	UNSTACK16
 	ret
+#-----------------------------
+
+
+
+
+
+#------ PRUEBAS DE FUNCIONES ANTIGUAS
+
+#-----------------------
+unittest_BCD_get_mask:
+ #---------------------------------------
+ #-- Pruebas unitarias de BCD_get_mask()
+ #---------------------------------------
+	STACK16
+
+	TEST_TITTLE("----- BCD_get_mask()--------\n")
+
+	#----------  TEST BCD_get_mask(0) = 0
+	TEST_NAME("1")
+	li a0, 0
+	jal BCD_get_mask
+	ASSERT_EQUAL(a0, 0)
+	
+	#---------- TEST BCD_get_mask(1) = 1
+	TEST_NAME("2")
+	li a0, 1
+	jal BCD_get_mask
+	ASSERT_EQUAL(a0, 1)
+	
+	#---------- TEST BCD_get_mask(2) = 0x3
+	TEST_NAME("3")	
+	li a0, 2
+	jal BCD_get_mask
+	ASSERT_EQUAL(a0, 0x3)
+	
+	#---------- TEST BCD_get_mask(3) = 0x7
+	TEST_NAME("4")
+	li a0, 3
+	jal BCD_get_mask
+	ASSERT_EQUAL(a0, 0x7)
+	
+	#---------- TEST BCD_get_mask(4) = 0xF
+	TEST_NAME("5")
+	li a0, 4
+	jal BCD_get_mask
+	ASSERT_EQUAL(a0, 0xF)
+	
+	#---------- TEST BCD_get_mask(5) = 0xF
+	TEST_NAME("6")
+	li a0, 5
+	jal BCD_get_mask
+	ASSERT_EQUAL(a0, 0xF)
+	
+	#---------- TEST BCD_get_mask(255) = 0xF
+	TEST_NAME("7")
+	li a0, 255
+	jal BCD_get_mask
+	ASSERT_EQUAL(a0, 0xF)
+
+	CHECK_STATICS_REGS_END
+	STACK64_POP_ALL_STATICS
+	UNSTACK64
+	ret
+#------------------------------------------------
+
+
+#-----------------------------
+unittest_BCD_get_number_of_digits:
+	STACK16
+
+	TEST_TITTLE("----- BCD_get_number_of_digits()--------\n")
+
+  	#-- BCD_get_number_of_digits(4, 1) = 4
+	TEST_NAME("1")
+	BCD_GET_NUMBER_OF_DIGITS(4, 1)
+	ASSERT_EQUAL(a0, 4)
+
+  	#-- BCD_get_number_of_digits(4, 2) = 2
+	TEST_NAME("2")
+	BCD_GET_NUMBER_OF_DIGITS(4, 2)
+	ASSERT_EQUAL(a0, 2)
+
+  	#-- BCD_get_number_of_digits(4, 3) = 2
+	TEST_NAME("3")
+	BCD_GET_NUMBER_OF_DIGITS(4, 3)
+	ASSERT_EQUAL(a0, 2)
+
+  	#-- BCD_get_number_of_digits(4, 4) = 1
+	TEST_NAME("4")
+	BCD_GET_NUMBER_OF_DIGITS(4, 4)
+	ASSERT_EQUAL(a0, 1)
+
+  	#-- BCD_get_number_of_digits(8, 1) = 8
+	TEST_NAME("5")
+	BCD_GET_NUMBER_OF_DIGITS(8, 1)
+	ASSERT_EQUAL(a0, 8)
+
+  	#-- BCD_get_number_of_digits(8, 2) = 4
+	TEST_NAME("6")
+	BCD_GET_NUMBER_OF_DIGITS(8, 2)
+	ASSERT_EQUAL(a0, 4)
+
+  	#-- BCD_get_number_of_digits(8, 3) = 3
+	TEST_NAME("7")
+	BCD_GET_NUMBER_OF_DIGITS(8, 3)
+	ASSERT_EQUAL(a0, 3)
+
+  	#-- BCD_get_number_of_digits(8, 4) = 2
+	TEST_NAME("8")
+	BCD_GET_NUMBER_OF_DIGITS(8, 4)
+	ASSERT_EQUAL(a0, 2)
+
+  	#-- BCD_get_number_of_digits(16, 1) = 16
+	TEST_NAME("9")
+	BCD_GET_NUMBER_OF_DIGITS(16, 1)
+	ASSERT_EQUAL(a0, 16)
+
+  	#-- BCD_get_number_of_digits(16, 2) = 8
+	TEST_NAME("10")
+	BCD_GET_NUMBER_OF_DIGITS(16, 2)
+	ASSERT_EQUAL(a0, 8)
+
+  	#-- BCD_get_number_of_digits(16, 3) = 6
+	TEST_NAME("11")
+	BCD_GET_NUMBER_OF_DIGITS(16, 3)
+	ASSERT_EQUAL(a0, 6)
+
+  	#-- BCD_get_number_of_digits(16, 4) = 4
+	TEST_NAME("12")
+	BCD_GET_NUMBER_OF_DIGITS(16, 4)
+	ASSERT_EQUAL(a0, 4)
+
+  	#-- BCD_get_number_of_digits(32, 1) = 32
+	TEST_NAME("13")
+	BCD_GET_NUMBER_OF_DIGITS(32, 1)
+	ASSERT_EQUAL(a0, 32)
+
+  	#-- BCD_get_number_of_digits(32, 2) = 16
+	TEST_NAME("14")
+	BCD_GET_NUMBER_OF_DIGITS(32, 2)
+	ASSERT_EQUAL(a0, 16)
+
+  	#-- BCD_get_number_of_digits(32, 3) = 11
+	TEST_NAME("15")
+	BCD_GET_NUMBER_OF_DIGITS(32, 3)
+	ASSERT_EQUAL(a0, 11)
+
+  	#-- BCD_get_number_of_digits(32, 4) = 8
+	TEST_NAME("16")
+	BCD_GET_NUMBER_OF_DIGITS(32, 4)
+	ASSERT_EQUAL(a0, 8)
+
+	UNSTACK16
+#-----------------------------
+
+
+#-----------------------------
+unittest_BCD_get_digit_pos:
+	STACK16
+
+	TEST_TITTLE("----- BCD_get_digit_pos()--------\n")
+
+	# -- BCD_get_digit_pos(0, 1) = 0
+	TEST_NAME("1")
+	BCD_GET_DIGIT_POS(0, 1)
+	ASSERT_EQUAL(a0, 0)
+
+	# -- BCD_get_digit_pos(0, 3) = 0
+	TEST_NAME("2")
+	BCD_GET_DIGIT_POS(0, 3)
+	ASSERT_EQUAL(a0, 0)
+
+	# -- BCD_get_digit_pos(0, 4) = 0
+	TEST_NAME("3")
+	BCD_GET_DIGIT_POS(0, 4)
+	ASSERT_EQUAL(a0, 0)
+
+	# -- BCD_get_digit_pos(1, 1) = 1
+	TEST_NAME("4")
+	BCD_GET_DIGIT_POS(1, 1)
+	ASSERT_EQUAL(a0, 1)
+
+	# -- BCD_get_digit_pos(1, 3) = 3
+	TEST_NAME("5")
+	BCD_GET_DIGIT_POS(1, 3)
+	ASSERT_EQUAL(a0, 3)
+
+	# -- BCD_get_digit_pos(1, 4) = 4
+	TEST_NAME("6")
+	BCD_GET_DIGIT_POS(1, 4)
+	ASSERT_EQUAL(a0, 4)
+
+	# -- BCD_get_digit_pos(2, 1) = 2
+	TEST_NAME("7")
+	BCD_GET_DIGIT_POS(2, 1)
+	ASSERT_EQUAL(a0, 2)
+
+	# -- BCD_get_digit_pos(2, 3) = 6
+	TEST_NAME("8")
+	BCD_GET_DIGIT_POS(2, 3)
+	ASSERT_EQUAL(a0, 6)
+	
+	# -- BCD_get_digit_pos(2, 4) = 8
+	TEST_NAME("9")
+	BCD_GET_DIGIT_POS(2, 4)
+	ASSERT_EQUAL(a0, 8)
+
+	# -- BCD_get_digit_pos(31, 1) = 31
+	TEST_NAME("10")
+	BCD_GET_DIGIT_POS(31, 1)
+	ASSERT_EQUAL(a0, 31)
+
+	# -- BCD_get_digit_pos(10, 3) = 30
+	TEST_NAME("11")
+	BCD_GET_DIGIT_POS(10, 3)
+	ASSERT_EQUAL(a0, 30)
+
+	# -- BCD_get_digit_pos(7, 4) = 28
+	TEST_NAME("12")
+	BCD_GET_DIGIT_POS(7, 4)
+	ASSERT_EQUAL(a0, 28)
+
+	# -- BCD_get_digit_pos(3, 3) = 9
+	TEST_NAME("13")
+	BCD_GET_DIGIT_POS(3, 3)
+	ASSERT_EQUAL(a0, 9)
+
+	UNSTACK16
+#-----------------------------
+
+#-----------------------------
+unittest_BCD_get_digit:
+	STACK16
+
+	TEST_TITTLE("----- BCD_get_digit()--------\n")
+
+	#-- BCD_get_digit(0xCAFEBACA, 7, 4) = 0xC
+	TEST_NAME("1")
+	BCD_GET_DIGIT(0xCAFEBACA, 7, 4)
+	ASSERT_EQUAL(a0, 0xC)
+
+	#-- BCD_get_digit(0xCAFEBACA, 6, 4) = 0xA
+	TEST_NAME("2")
+	BCD_GET_DIGIT(0xCAFEBACA, 6, 4)
+	ASSERT_EQUAL(a0, 0xA)
+
+	#-- BCD_get_digit(0xCAFEBACA, 3, 4) = 0xB
+	TEST_NAME("3")
+	BCD_GET_DIGIT(0xCAFEBACA, 3, 4)
+	ASSERT_EQUAL(a0, 0xB)
+
+	#-- BCD_get_digit(0xCAFEBACA, 0, 4) = 0xA
+	TEST_NAME("4")
+	BCD_GET_DIGIT(0xCAFEBACA, 0, 4)
+	ASSERT_EQUAL(a0, 0xA)
+
+	#-- 0xCAFEBACA = 0o31277535312
+	#-- BCD_get_digit(0o31277535312, 10, 3) = 0o3
+	TEST_NAME("5")
+	BCD_GET_DIGIT(0xCAFEBACA, 10, 3)
+	ASSERT_EQUAL(a0, 0x3)
+
+	#-- 0xCAFEBACA = 0o31277535312
+	#-- BCD_get_digit(0xCAFEBACA, 9, 3) = 0o1	
+	TEST_NAME("6")
+	BCD_GET_DIGIT(0xCAFEBACA, 9, 3)
+	ASSERT_EQUAL(a0, 0x1)
+
+	#-- 0xCAFEBACA = 0o31277535312
+	#-- BCD_get_digit(0xCAFEBACA, 7, 3) = 0o7
+	TEST_NAME("7")
+	BCD_GET_DIGIT(0xCAFEBACA, 7, 3)
+	ASSERT_EQUAL(a0, 0x7)
+
+	#-- 0xCAFEBACA = 0o31277535312
+	#-- BCD_get_digit(0xCAFEBACA, 5, 3) = 0o5
+	TEST_NAME("8")
+	BCD_GET_DIGIT(0xCAFEBACA, 5, 3)
+	ASSERT_EQUAL(a0, 0x5)
+
+	#-- 0xCAFEBACA = 0o31277535312
+	#-- BCD_get_digit(0xCAFEBACA, 3, 3) = 0o5
+	TEST_NAME("9")
+	BCD_GET_DIGIT(0xCAFEBACA, 3, 3)
+	ASSERT_EQUAL(a0, 0x5)
+
+	#-- 0xCAFEBACA = 0o31277535312
+	#-- BCD_get_digit(0xCAFEBACA, 1, 3) = 0o1
+	TEST_NAME("10")
+	BCD_GET_DIGIT(0xCAFEBACA, 1, 3)
+	ASSERT_EQUAL(a0, 0x1)
+
+	#-- 0xCAFEBACA = 0o31277535312
+	#-- BCD_get_digit(0xCAFEBACA, 0, 3) = 0o2
+	TEST_NAME("11")
+	BCD_GET_DIGIT(0xCAFEBACA, 0, 3)
+	ASSERT_EQUAL(a0, 0x2)
+
+	#-- BCD_get_digit(0xDEADBEEF, 31, 1) = 1
+	TEST_NAME("12")
+	BCD_GET_DIGIT(0xDEADBEEF, 31, 1)
+	ASSERT_EQUAL(a0, 0x1)
+
+	#-- BCD_get_digit(0xDEADBEEF, 29, 1) = 0
+	TEST_NAME("13")
+	BCD_GET_DIGIT(0xDEADBEEF, 29, 1)
+	ASSERT_EQUAL(a0, 0x0)
+
+	#-- BCD_get_digit(0xDEADBEEF, 16, 1) = 1
+	TEST_NAME("14")
+	BCD_GET_DIGIT(0xDEADBEEF, 16, 1)
+	ASSERT_EQUAL(a0, 0x1)
+
+	#-- BCD_get_digit(0xDEADBEEF, 15, 1) = 1
+	TEST_NAME("15")
+	BCD_GET_DIGIT(0xDEADBEEF, 15, 1)
+	ASSERT_EQUAL(a0, 0x1)
+
+	#-- BCD_get_digit(0xDEADBEEF, 4, 1) = 0
+	TEST_NAME("16")
+	BCD_GET_DIGIT(0xDEADBEEF, 4, 1)
+	ASSERT_EQUAL(a0, 0x0)
+
+	#-- BCD_get_digit(0xDEADBEEF, 1, 1) = 1
+	TEST_NAME("17")
+	BCD_GET_DIGIT(0xDEADBEEF, 1, 1)
+	ASSERT_EQUAL(a0, 0x1)
+
+	#-- BCD_get_digit(0xDEADBEEE, 0, 1) = 0
+	TEST_NAME("18")
+	BCD_GET_DIGIT(0xDEADBEEE, 0, 1)
+	ASSERT_EQUAL(a0, 0x0)
+
+	UNSTACK16
+
 #-----------------------------
