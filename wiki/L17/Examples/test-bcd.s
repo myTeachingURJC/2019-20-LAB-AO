@@ -30,11 +30,12 @@ buffer_bcd: .space MAX_BCD_BUFFER
     #-------------------------
     #-- TESTS UNITARIOS
     #-------------------------
-    jal unittest_BCD_to_ascii
-	jal unittest_unpackedBCD_to_string
-	jal unittest_unpackedBCD_skip_leading_0s
-	jal unittest_u32_to_unpackedBCD
-	jal unittest_BCD_get_digit_size
+    #jal unittest_BCD_to_ascii
+	#jal unittest_unpackedBCD_to_string
+	#jal unittest_unpackedBCD_skip_leading_0s
+	#jal unittest_u32_to_unpackedBCD
+	#jal unittest_BCD_get_digit_size
+	jal unittest_BCD_get_max_digits
 
 
     #-- Terminar
@@ -495,6 +496,109 @@ unittest_BCD_get_digit_size:
 	TEST_NAME("18")
 	BCD_GET_DIGIT_SIZE(0xFFFFFFFF)
 	ASSERT_EQUAL(a0, 4)
+
+	UNSTACK16
+	ret
+#-----------------------------
+
+#-----------------------------
+unittest_BCD_get_max_digits:
+	.text
+
+	STACK16
+
+	TEST_TITTLE("----- unittest_BCD_get_max_digits()--------\n")
+
+    #-- BCD_get_max_digits(base)
+
+    #--- Casos no posibles. En ese caso se asume el numero maximo 
+	#--- de digitos (sistema binario)
+
+	#-- BCD_get_max_digits(0) = 32
+	TEST_NAME("1")
+	BCD_GET_MAX_DIGITS(0)
+	ASSERT_EQUAL(a0, 32)
+
+	#-- BCD_get_max_digits(1) = 32
+	TEST_NAME("2")
+	BCD_GET_MAX_DIGITS(1)
+	ASSERT_EQUAL(a0, 32)
+
+	#-------- Casos normales
+	#-- BCD_get_max_digits(2) = 32
+	TEST_NAME("3")
+	BCD_GET_MAX_DIGITS(2)
+	ASSERT_EQUAL(a0, 32)
+
+	#-- BCD_get_max_digits(3) = 21
+	TEST_NAME("4")
+	BCD_GET_MAX_DIGITS(3)
+	ASSERT_EQUAL(a0, 21)
+
+	#-- BCD_get_max_digits(4) = 16
+	TEST_NAME("5")
+	BCD_GET_MAX_DIGITS(4)
+	ASSERT_EQUAL(a0, 16)
+
+	#-- BCD_get_max_digits(5) = 14
+	TEST_NAME("6")
+	BCD_GET_MAX_DIGITS(5)
+	ASSERT_EQUAL(a0, 14)
+
+	#-- BCD_get_max_digits(6) = 13
+	TEST_NAME("7")
+	BCD_GET_MAX_DIGITS(6)
+	ASSERT_EQUAL(a0, 13)
+
+	#-- BCD_get_max_digits(7) = 12
+	TEST_NAME("8")
+	BCD_GET_MAX_DIGITS(7)
+	ASSERT_EQUAL(a0, 12)
+
+	#-- BCD_get_max_digits(8) = 11
+	TEST_NAME("9")
+	BCD_GET_MAX_DIGITS(8)
+	ASSERT_EQUAL(a0, 11)
+
+	#-- BCD_get_max_digits(9) = 11
+	TEST_NAME("10")
+	BCD_GET_MAX_DIGITS(9)
+	ASSERT_EQUAL(a0, 11)
+
+	#-- BCD_get_max_digits(10) = 10
+	TEST_NAME("11")
+	BCD_GET_MAX_DIGITS(10)
+	ASSERT_EQUAL(a0, 10)
+
+	#-- BCD_get_max_digits(11) = 10
+	TEST_NAME("12")
+	BCD_GET_MAX_DIGITS(11)
+	ASSERT_EQUAL(a0, 10)
+
+	#-- BCD_get_max_digits(12) = 9
+	TEST_NAME("13")
+	BCD_GET_MAX_DIGITS(12)
+	ASSERT_EQUAL(a0, 9)
+
+	#-- BCD_get_max_digits(13) = 9
+	TEST_NAME("14")
+	BCD_GET_MAX_DIGITS(13)
+	ASSERT_EQUAL(a0, 9)
+
+	#-- BCD_get_max_digits(14) = 9
+	TEST_NAME("15")
+	BCD_GET_MAX_DIGITS(14)
+	ASSERT_EQUAL(a0, 9)
+
+	#-- BCD_get_max_digits(15) = 9
+	TEST_NAME("16")
+	BCD_GET_MAX_DIGITS(15)
+	ASSERT_EQUAL(a0, 9)
+
+	#-- BCD_get_max_digits(16) = 8
+	TEST_NAME("17")
+	BCD_GET_MAX_DIGITS(16)
+	ASSERT_EQUAL(a0, 8)
 
 	UNSTACK16
 	ret

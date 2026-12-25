@@ -307,8 +307,67 @@ BCD_get_digit_size:
 	#-- Actualizar salida
     mv a0, t0
 	ret
-
 #-------------------------------------------------------------
+
+#------------ BCD_get_max_digits(base) -----------------------
+BCD_get_max_digits:
+  #-----------------------------------------------------------------------
+  #-- BCD_get_max_digits(base): 
+  #--    Obtener el numero maximo de digitos para utilizar en un 
+  #--    numero de 32 bits en la base dada
+  #-- 
+  #-- ENTRADA:
+  #--   - a0 (base): Base (2-16)
+  #-- SALIDA:
+  #--   - a0: Numero maximo de digitos BCD
+  #-----------------------------------------------------------------------
+  #-- BCD_get_max_digits(0) = 32  Valor invalido
+  #-- BCD_get_max_digits(1) = 32  Valor invalido
+  #-- BCD_get_max_digits(2) = 32
+  #-- BCD_get_max_digits(3) = 21
+  #-- BCD_get_max_digits(4) = 16
+  #-- BCD_get_max_digits(5) = 14
+  #-- BCD_get_max_digits(6) = 13
+  #-- BCD_get_max_digits(7) = 12
+  #-- BCD_get_max_digits(8) = 11
+  #-- BCD_get_max_digits(9) = 11
+  #-- BCD_get_max_digits(10) = 10
+  #-- BCD_get_max_digits(11) = 10
+  #-- BCD_get_max_digits(12) = 9
+  #-- BCD_get_max_digits(13) = 9
+  #-- BCD_get_max_digits(14) = 9
+  #-- BCD_get_max_digits(15) = 9
+  #-- BCD_get_max_digits(16) = 8 
+  .global BCD_get_max_digits
+
+	#----- Tabla en memoria
+	.data
+ BCD_get_digit_size_table:
+
+	#--    0   1   2  3   4   5   6    7  8    9  10
+	.byte 32, 32, 32, 21, 16, 14, 13, 12, 11, 11, 10
+
+	#--   11  12  13  14  15  16
+    .byte 10, 9,  9,  9,  9,  8
+
+	.text
+
+	#-- Poner a 0 los bits de mayor peso. Solo se dejan como estan los
+	#-- 5 bits de menor peso
+	andi a0, a0, 0x1F
+
+	#-- t0: Direccion base de la tabla
+	la t0, BCD_get_digit_size_table
+
+	#-- Sumar el offset
+	add t0, t0, a0
+
+	#-- Leer valor de la tabla y devolverlo
+	lb a0, 0(t0)
+
+	ret
+#-------------------------------------------------------------
+
 
 
 #------------------------------------------------------

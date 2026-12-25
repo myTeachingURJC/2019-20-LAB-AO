@@ -844,21 +844,28 @@ sputs_num_base:
 	.global sputs_num_base
 
 	STACK16
-	PUSH1(s0)
+	PUSH3(s0,s1,s2)
 
 	#-- s0: Puntero al buffer
 	mv s0, a0
+
+	#-- s1: Numero entero
+	mv s1, a1
+
+	#-- s2: Base
+	mv s2, a2
 	
-	#-- t0: Numero entero a imprimir
-	mv t0, a1
+	#-- Obtener el tamaño maximo de digitos
+	#-- BCD_get_max_digits(base)
+	mv a0, a2
+	jal BCD_get_max_digits
+	mv a1, a0  # a1: Tamaño en digitos BCD
 
 	#------------- Convertir numero a BCD
+	#-- u32_to_unpackedBCD(buffer_bcd, max_digits, num, base)
 	la a0, buffer_bcd
-	
-	#-- Tamaño en digitos bcd: El máximo: 32
-	li a1, 32                  #-- Tamaño en digitos bcd
-	mv a3, a2                  #-- Base
-	mv a2, t0                  #-- Numero a convertir
+	mv a2, s1                  #-- Numero a convertir
+	mv a3, s2                  #-- Base
 	jal u32_to_unpackedBCD
 
 	# -------- Convertir BCD a cadena
@@ -867,7 +874,7 @@ sputs_num_base:
 	jal unpackedBCD_to_string
 	#-- a0: Puntero al final de la cadena
 
-	POP1(s0)
+	POP3(s0, s1, s2)
 	UNSTACK16
 	ret
 #-------------------------------------------------------------

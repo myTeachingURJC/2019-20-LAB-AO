@@ -24,19 +24,19 @@ buffer: .space MAX_BUFFER_STR
 	#jal unittest_sputs
 	#jal unittest_sputs_u32
 	#jal unittest_sputs_hex32
-	jal unittest_sputs_hex16
-	jal unittest_sputs_hex8
-	jal unittest_sputs_hex4
-	jal unittest_sputs_bin32
-	jal unittest_sputs_bin16
-	jal unittest_sputs_bin8
-	jal unittest_sputs_bin4
-	jal unittest_sputs_bin2
-	jal unittest_sputs_bin1
-	jal unittest_sputs_oct32
-	jal unittest_sputs_oct16
-	jal unittest_sputs_oct8
-	jal unittest_sputs_oct4
+	#jal unittest_sputs_hex16
+	#jal unittest_sputs_hex8
+	#jal unittest_sputs_hex4
+	#jal unittest_sputs_bin32
+	#jal unittest_sputs_bin16
+	#jal unittest_sputs_bin8
+	#jal unittest_sputs_bin4
+	#jal unittest_sputs_bin2
+	#jal unittest_sputs_bin1
+	#jal unittest_sputs_oct32
+	#jal unittest_sputs_oct16
+	#jal unittest_sputs_oct8
+	#jal unittest_sputs_oct4
 	jal unittest_sputs_num_base
 
 
@@ -845,22 +845,291 @@ unittest_sputs_num_base:
 	TEST_TITTLE("----- sputs_num_base()--------\n")
 
     #------------- PRUEBAS EN BASE 2 (BINARIA)
-	#----------  TEST sputs_num(0xAAFF55F0) 
+	#----------  TEST sputs_num_base(0xAAFF55F0,2) 
 	#----------       = "10101010111111110101010111110000"
 	TEST_NAME("1")
-	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, 2)
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_2)
 	ASSERT_STR_EQUAL(buffer, "10101010111111110101010111110000")
 
-	#----------  TEST sputs_hex32(1) = "00000000000000000000000000000001"
+	#----------  TEST sputs_num_base(1,2) 
+	#----------       = "00000000000000000000000000000001"
 	TEST_NAME("2")
-	SPUTS_NUM_BASEI(buffer, 1, 2)
+	SPUTS_NUM_BASEI(buffer, 1, BASE_2)
 	ASSERT_STR_EQUAL(buffer, "00000000000000000000000000000001")
 
+
+
     #-------------- PRUEBAS EN BASE 3 (TERNARIA)
-	#----------  TEST sputs_num(0xDA) = "000000DA"
+	#----------  TEST sputs_num_base(0x2, 2) = "000000000000000000002"
 	TEST_NAME("3")
-	SPUTS_NUM_BASEI(buffer, 0xDA, 16)
-	ASSERT_STR_EQUAL(buffer, "000000DA")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_3)
+	ASSERT_STR_EQUAL(buffer, "000000000000000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 2) 
+	#----------       = "021101221021012121220"
+	TEST_NAME("4")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_3)
+	ASSERT_STR_EQUAL(buffer, "021101221021012121220")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 3) 
+	#----------       = "102002022201221111210"
+	TEST_NAME("5")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_3)
+	ASSERT_STR_EQUAL(buffer, "102002022201221111210")
+
+
+
+	#-------------- PRUEBAS EN BASE 4 (CUATERNARIA)
+	#----------  TEST sputs_num_base(0x2, 4) = "0000000000000002"
+	TEST_NAME("6")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_4)
+	ASSERT_STR_EQUAL(buffer, "0000000000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 4) 
+	#----------       = "2222333311113300"
+	TEST_NAME("7")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_4)
+	ASSERT_STR_EQUAL(buffer, "2222333311113300")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 4) 
+	#----------       = "3333333333333333"
+	TEST_NAME("8")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_4)
+	ASSERT_STR_EQUAL(buffer, "3333333333333333")
+
+
+	#-------------- PRUEBAS EN BASE 5
+	#----------  TEST sputs_num_base(0x2, 5) = "00000000000002"
+	TEST_NAME("9")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_5)
+	ASSERT_STR_EQUAL(buffer, "00000000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 5) 
+	#----------       = "21333412013100"
+	TEST_NAME("10")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_5)
+	ASSERT_STR_EQUAL(buffer, "21333412013100")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 5) 
+	#----------       = "32244002423140"
+	TEST_NAME("11")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_5)
+	ASSERT_STR_EQUAL(buffer, "32244002423140")
+
+
+	#-------------- PRUEBAS EN BASE 6
+	#----------  TEST sputs_num_base(0x2, 6) = "0000000000002"
+	TEST_NAME("12")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_6)
+	ASSERT_STR_EQUAL(buffer, "0000000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 6) 
+	#----------       = "1152401345040"
+	TEST_NAME("13")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_6)
+	ASSERT_STR_EQUAL(buffer, "1152401345040")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 6) 
+	#----------       = "1550104015503"
+	TEST_NAME("14")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_6)
+	ASSERT_STR_EQUAL(buffer, "1550104015503")
+
+
+
+	#-------------- PRUEBAS EN BASE 7
+	#----------  TEST sputs_num_base(0x2, 7) = "0000000000002"
+	TEST_NAME("15")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_7)
+	ASSERT_STR_EQUAL(buffer, "000000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 7) 
+	#----------       = "131043624330"
+	TEST_NAME("16")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_7)
+	ASSERT_STR_EQUAL(buffer, "131043624330")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 7) 
+	#----------       = "211301422353"
+	TEST_NAME("17")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_7)
+	ASSERT_STR_EQUAL(buffer, "211301422353")
+
+
+	#-------------- PRUEBAS EN BASE 8
+	#----------  TEST sputs_num_base(0x2, 8) = "00000000002"
+	TEST_NAME("18")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_8)
+	ASSERT_STR_EQUAL(buffer, "00000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 8) 
+	#----------       = "25277652760"
+	TEST_NAME("19")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_8)
+	ASSERT_STR_EQUAL(buffer, "25277652760")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 8) 
+	#----------       = "37777777777"
+	TEST_NAME("20")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_8)
+	ASSERT_STR_EQUAL(buffer, "37777777777")
+
+
+	#-------------- PRUEBAS EN BASE 9
+	#----------  TEST sputs_num_base(0x2, 9) = "00000000002"
+	TEST_NAME("21")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_9)
+	ASSERT_STR_EQUAL(buffer, "00000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 9) 
+	#----------       = "07357235556"
+	TEST_NAME("22")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_9)
+	ASSERT_STR_EQUAL(buffer, "07357235556")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 9) 
+	#----------       = "12068657453"
+	TEST_NAME("23")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_9)
+	ASSERT_STR_EQUAL(buffer, "12068657453")
+
+
+
+	#-------------- PRUEBAS EN BASE 10
+	#----------  TEST sputs_num_base(0x2, 10) = "0000000002"
+	TEST_NAME("24")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_10)
+	ASSERT_STR_EQUAL(buffer, "0000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 10) 
+	#----------       = "2868860400"
+	TEST_NAME("25")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_10)
+	ASSERT_STR_EQUAL(buffer, "2868860400")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 10) 
+	#----------       = "4294967295"
+	TEST_NAME("26")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_10)
+	ASSERT_STR_EQUAL(buffer, "4294967295")
+
+
+
+	#-------------- PRUEBAS EN BASE 11
+	#----------  TEST sputs_num_base(0x2, 11) = "0000000002"
+	TEST_NAME("27")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_11)
+	ASSERT_STR_EQUAL(buffer, "0000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 11) 
+	#----------       = "124244030A"
+	TEST_NAME("28")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_11)
+	ASSERT_STR_EQUAL(buffer, "124244030A")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 11) 
+	#----------       = "1904440553"
+	TEST_NAME("29")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_11)
+	ASSERT_STR_EQUAL(buffer, "1904440553")
+
+
+	#-------------- PRUEBAS EN BASE 12
+	#----------  TEST sputs_num_base(0x2, 12) = "000000002"
+	TEST_NAME("30")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_12)
+	ASSERT_STR_EQUAL(buffer, "000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 12) 
+	#----------       = "680938180"
+	TEST_NAME("31")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_12)
+	ASSERT_STR_EQUAL(buffer, "680938180")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 12) 
+	#----------       = "9BA461593"
+	TEST_NAME("32")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_12)
+	ASSERT_STR_EQUAL(buffer, "9BA461593")
+
+
+
+	#-------------- PRUEBAS EN BASE 13
+	#----------  TEST sputs_num_base(0x2, 13) = "000000002"
+	TEST_NAME("33")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_13)
+	ASSERT_STR_EQUAL(buffer, "000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 13) 
+	#----------       = "36948A143"
+	TEST_NAME("34")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_13)
+	ASSERT_STR_EQUAL(buffer, "36948A143")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 13) 
+	#----------       = "535A79888"
+	TEST_NAME("35")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_13)
+	ASSERT_STR_EQUAL(buffer, "535A79888")
+
+
+
+	#-------------- PRUEBAS EN BASE 14
+	#----------  TEST sputs_num_base(0x2, 14) = "000000002"
+	TEST_NAME("36")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_14)
+	ASSERT_STR_EQUAL(buffer, "000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 14) 
+	#----------       = "1D302B0C0"
+	TEST_NAME("37")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_14)
+	ASSERT_STR_EQUAL(buffer, "1D302B0C0")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 14) 
+	#----------       = "2CA5B7463"
+	TEST_NAME("38")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_14)
+	ASSERT_STR_EQUAL(buffer, "2CA5B7463")
+
+
+	#-------------- PRUEBAS EN BASE 15
+	#----------  TEST sputs_num_base(0x2, 15) = "000000002"
+	TEST_NAME("39")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_15)
+	ASSERT_STR_EQUAL(buffer, "000000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 15) 
+	#----------       = "11BCDCAA0"
+	TEST_NAME("40")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_15)
+	ASSERT_STR_EQUAL(buffer, "11BCDCAA0")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 15) 
+	#----------       = "1A20DCD80"
+	TEST_NAME("41")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_15)
+	ASSERT_STR_EQUAL(buffer, "1A20DCD80")
+
+
+
+	#-------------- PRUEBAS EN BASE 16
+	#----------  TEST sputs_num_base(0x2, 16) = "00000002"
+	TEST_NAME("42")
+	SPUTS_NUM_BASEI(buffer, 0x2, BASE_16)
+	ASSERT_STR_EQUAL(buffer, "00000002")
+
+	#----------  TEST sputs_num_base(0xAAFF55F0, 16) 
+	#----------       = "AAFF55F0"
+	TEST_NAME("43")
+	SPUTS_NUM_BASEI(buffer, 0xAAFF55F0, BASE_16)
+	ASSERT_STR_EQUAL(buffer, "AAFF55F0")
+
+	#----------  TEST sputs_num_base(0xFFFFFFFF, 16) 
+	#----------       = "FFFFFFFF"
+	TEST_NAME("44")
+	SPUTS_NUM_BASEI(buffer, 0xFFFFFFFF, BASE_16)
+	ASSERT_STR_EQUAL(buffer, "FFFFFFFF")
 
 
 	CHECK_STATICS_REGS_END

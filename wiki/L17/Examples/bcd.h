@@ -43,6 +43,23 @@
   .eqv BIN2_MAX_DIGITS 2
   .eqv BIN1_MAX_DIGITS 1
 
+##-- Constantes para especificar la BASE
+  .eqv BASE_2 2
+  .eqv BASE_3 3
+  .eqv BASE_4 4
+  .eqv BASE_5 5
+  .eqv BASE_6 6
+  .eqv BASE_7 7
+  .eqv BASE_8 8
+  .eqv BASE_9 9
+  .eqv BASE_10 10
+  .eqv BASE_11 11
+  .eqv BASE_12 12
+  .eqv BASE_13 13
+  .eqv BASE_14 14
+  .eqv BASE_15 15
+  .eqv BASE_16 16
+
 #------------------------ BCD_to_ASCII(dig) ------------
 .macro BCD_TO_ASCII(%dig)
   li a0, %dig
@@ -77,8 +94,14 @@
 .end_macro
 
 #------------------------ BCD_GET_DIGIT_SIZE ------------
-.macro BCD_GET_DIGIT_SIZE(%size)
-  li a0, %size
+.macro BCD_GET_DIGIT_SIZE(%base)
+  li a0, %base
 	jal BCD_get_digit_size
+.end_macro
+
+#------------------------ BCD_GET_MAX_DIGITS ------------
+.macro BCD_GET_MAX_DIGITS(%base)
+  li a0, %base
+	jal BCD_get_max_digits
 .end_macro
 
