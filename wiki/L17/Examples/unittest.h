@@ -29,6 +29,40 @@
 	jal puts
 .end_macro
 
+#---------------------------------------
+#-- Imprimir el titulo de test en grande
+#---------------------------------------
+.macro TEST_TITTLE_BIG(%test_tittle)
+	.data
+ tittle: 
+   .ascii "===========================================\n"
+   .ascii "    "
+   .ascii %test_tittle
+   .ascii "\n"
+   .string "===========================================\n"
+
+	.text
+	la a0, tittle
+	jal puts
+.end_macro
+
+
+#------------------------------------------------------
+#-- Imprimir mensaje de tests finalizados con exito 
+#------------------------------------------------------
+.macro TEST_SUCCESS
+	.data
+msg_success:
+	.ascii "----------------------------------------\n"
+	.ascii "----   TEST FINALIZADO CON EXITO!\n"
+	.string "----------------------------------------\n\n"
+
+	.text
+	la a0, msg_success
+	jal puts
+.end_macro
+
+
 #----------------------------------------
 #-- Imprimir el mensaje del test actual 
 #-- "TEST %test_num...."
@@ -104,7 +138,7 @@ message:  .string %msg
 #-- Comprobar que el valor del SP es el correcto
 #------------------------------------------------
 .macro CHECK_SP_END(%off)
-	MESSAGE("  *** Registro SP\n")
+	MESSAGE("\n---- Registro SP\n")
 	TEST_NAME("sp")
 	lw t0, %off(sp)
 	ASSERT_EQUAL_REGS(t0, sp)
@@ -133,7 +167,7 @@ message:  .string %msg
 #------------------------------------------------------------
 .macro CHECK_STATICS_REGS_END
 
-	MESSAGE("  *** Registros estaticos\n")
+	MESSAGE("\n---- Registros estaticos\n")
 
 	TEST_NAME("s0")
 	ASSERT_EQUAL(s0, T_s0)

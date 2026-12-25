@@ -31,12 +31,14 @@ buffer_bcd: .space MAX_BCD_BUFFER
     #-- TESTS UNITARIOS
     #-------------------------
     jal unittest_BCD_to_ascii
-	#jal unittest_unpackedBCD_to_string
-	#jal unittest_unpackedBCD_skip_leading_0s
-	#jal unittest_u32_to_unpackedBCD
-	#jal unittest_BCD_get_digit_size
-	#jal unittest_BCD_get_max_digits
+	jal unittest_unpackedBCD_to_string
+	jal unittest_unpackedBCD_skip_leading_0s
+	jal unittest_u32_to_unpackedBCD
+	jal unittest_BCD_get_digit_size
+	jal unittest_BCD_get_max_digits
 
+	#-- Indicar que test OK
+	TEST_SUCCESS
 
     #-- Terminar
     EXIT
@@ -48,7 +50,7 @@ unittest_BCD_to_ascii:
 	CHECK_STATICS_REGS_BEGIN
 	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- BCD_to_ASCII()--------\n")
+	TEST_TITTLE_BIG("BCD_to_ASCII()")
 
 	#-- BCD_to_ASCII(0) = '0'
 	TEST_NAME("1")
@@ -91,10 +93,9 @@ unittest_BCD_to_ascii:
     BCD_TO_ASCII(0x5F)
     ASSERT_EQUAL(a0, 'F')
 
-	#-- Comprobar que el puntero de pila es el mismo
-	#-- que al comenzar la rutina
-	CHECK_SP_END(0x38)
+	
 
+	CHECK_SP_END(0x38)
 	CHECK_STATICS_REGS_END
 	STACK64_POP_ALL_STATICS
 	UNSTACK64
@@ -115,9 +116,12 @@ unittest_unpackedBCD_to_string:
 
 	.text
 
-	STACK16
+	STACK64
+    STACK64_PUSH_ALL_STATICS
+	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- unpackedBCD_to_string()--------\n")
+	TEST_TITTLE_BIG("unpackedBCD_to_string()")
 
 	#-- unpackedBCD_to_string([0]) = "0"
 	TEST_NAME("1")
@@ -151,7 +155,10 @@ unittest_unpackedBCD_to_string:
 	ASSERT_STR_EQUAL(buffer_str, "00400000")
 	
 
-	UNSTACK16
+	CHECK_SP_END(0x38)
+	CHECK_STATICS_REGS_END
+	STACK64_POP_ALL_STATICS
+	UNSTACK64
 #-----------------------------
 
 #-----------------------------
@@ -168,9 +175,12 @@ unittest_unpackedBCD_skip_leading_0s:
 
 	.text
 
-	STACK16
+	STACK64
+    STACK64_PUSH_ALL_STATICS
+	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- unpackedBCD_skip_leading_0s()--------\n")
+	TEST_TITTLE_BIG("unpackedBCD_skip_leading_0s()")
 
 	#----- Casos especiales: Comprobar que se detecta el numero BCD 0
 	#-- unpackedBCD_skip_leading_0s([0]) = "0"
@@ -217,16 +227,22 @@ unittest_unpackedBCD_skip_leading_0s:
 	ASSERT_STR_EQUAL(buffer_str, "CAFE")
 
 
-	UNSTACK16
+	CHECK_SP_END(0x38)
+	CHECK_STATICS_REGS_END
+	STACK64_POP_ALL_STATICS
+	UNSTACK64
 #-----------------------------
 
 #-----------------------------
 unittest_u32_to_unpackedBCD:
 	.text
 
-	STACK16
+	STACK64
+    STACK64_PUSH_ALL_STATICS
+	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- unittest_u32_to_unpackedBCD()--------\n")
+	TEST_TITTLE_BIG("unittest_u32_to_unpackedBCD()")
 
     #-- u32_to_unpackedBCD(buffer_bcd, size, num, base)
 
@@ -398,17 +414,22 @@ unittest_u32_to_unpackedBCD:
 	ASSERT_STR_EQUAL(buffer_str, "BACA")
 
 
-	UNSTACK16
-	ret
+	CHECK_SP_END(0x38)
+	CHECK_STATICS_REGS_END
+	STACK64_POP_ALL_STATICS
+	UNSTACK64
 #-----------------------------
 
 #-----------------------------
 unittest_BCD_get_digit_size:
 	.text
 
-	STACK16
+	STACK64
+    STACK64_PUSH_ALL_STATICS
+	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- unittest_BCD_get_digit_size()--------\n")
+	TEST_TITTLE_BIG("unittest_BCD_get_digit_size()")
 
     #-- BCD_get_digit_size(base)
 
@@ -506,17 +527,22 @@ unittest_BCD_get_digit_size:
 	BCD_GET_DIGIT_SIZE(0xFFFFFFFF)
 	ASSERT_EQUAL(a0, 4)
 
-	UNSTACK16
-	ret
+	CHECK_SP_END(0x38)
+	CHECK_STATICS_REGS_END
+	STACK64_POP_ALL_STATICS
+	UNSTACK64
 #-----------------------------
 
 #-----------------------------
 unittest_BCD_get_max_digits:
 	.text
 
-	STACK16
+	STACK64
+    STACK64_PUSH_ALL_STATICS
+	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
-	TEST_TITTLE("----- unittest_BCD_get_max_digits()--------\n")
+	TEST_TITTLE_BIG("unittest_BCD_get_max_digits()")
 
     #-- BCD_get_max_digits(base)
 
@@ -609,8 +635,10 @@ unittest_BCD_get_max_digits:
 	BCD_GET_MAX_DIGITS(16)
 	ASSERT_EQUAL(a0, 8)
 
-	UNSTACK16
-	ret
+	CHECK_SP_END(0x38)
+	CHECK_STATICS_REGS_END
+	STACK64_POP_ALL_STATICS
+	UNSTACK64
 #-----------------------------
 
 
@@ -675,7 +703,6 @@ unittest_BCD_get_mask:
 	UNSTACK64
 	ret
 #------------------------------------------------
-
 
 #-----------------------------
 unittest_BCD_get_number_of_digits:
@@ -765,7 +792,6 @@ unittest_BCD_get_number_of_digits:
 
 	UNSTACK16
 #-----------------------------
-
 
 #-----------------------------
 unittest_BCD_get_digit_pos:
