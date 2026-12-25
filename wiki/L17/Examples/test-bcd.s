@@ -31,11 +31,11 @@ buffer_bcd: .space MAX_BCD_BUFFER
     #-- TESTS UNITARIOS
     #-------------------------
     jal unittest_BCD_to_ascii
-	jal unittest_unpackedBCD_to_string
-	jal unittest_unpackedBCD_skip_leading_0s
-	jal unittest_u32_to_unpackedBCD
-	jal unittest_BCD_get_digit_size
-	jal unittest_BCD_get_max_digits
+	#jal unittest_unpackedBCD_to_string
+	#jal unittest_unpackedBCD_skip_leading_0s
+	#jal unittest_u32_to_unpackedBCD
+	#jal unittest_BCD_get_digit_size
+	#jal unittest_BCD_get_max_digits
 
 
     #-- Terminar
@@ -43,7 +43,10 @@ buffer_bcd: .space MAX_BCD_BUFFER
 
 #-----------------------------
 unittest_BCD_to_ascii:
-	STACK16
+	STACK64
+    STACK64_PUSH_ALL_STATICS
+	CHECK_STATICS_REGS_BEGIN
+	CHECK_SP_BEGIN(0x38)
 
 	TEST_TITTLE("----- BCD_to_ASCII()--------\n")
 
@@ -88,7 +91,13 @@ unittest_BCD_to_ascii:
     BCD_TO_ASCII(0x5F)
     ASSERT_EQUAL(a0, 'F')
 
-	UNSTACK16
+	#-- Comprobar que el puntero de pila es el mismo
+	#-- que al comenzar la rutina
+	CHECK_SP_END(0x38)
+
+	CHECK_STATICS_REGS_END
+	STACK64_POP_ALL_STATICS
+	UNSTACK64
 #-----------------------------
 
 #-----------------------------

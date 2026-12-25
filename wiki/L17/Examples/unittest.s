@@ -77,7 +77,7 @@ assert_str_equal:
 	jal puts
 	EXIT
 
-assert_str_equal_end:
+ assert_str_equal_end:
 	POP2(s0, s1)
 	UNSTACK16
 

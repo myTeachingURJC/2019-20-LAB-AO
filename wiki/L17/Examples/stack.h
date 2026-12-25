@@ -47,11 +47,11 @@
 #-------------------------------------------------------
 #-- Crear una pila de 64 bytes
 #-- Espacio para 16 registros (offsets 0 - 56)
-#-- La direccion de retorno se guarda en el offset 60
+#-- La direccion de retorno se guarda en el offset 0x3C
 #-------------------------------------------------------
 .macro STACK64
   addi sp, sp, -64
-  sw ra, 60(sp)
+  sw ra, 0x3C(sp)
 .end_macro
 
 #----------------------------------------
@@ -60,7 +60,7 @@
 #-- RETORNAR DE LA FUNCION!
 #----------------------------------------
 .macro UNSTACK64
-  lw ra, 60(sp)
+  lw ra, 0x3C(sp)
   addi sp, sp, 64
   ret
 .end_macro

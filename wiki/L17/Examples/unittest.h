@@ -43,6 +43,16 @@
 	   jal puts 
 .end_macro
 
+#--------------------------------------
+#-- Imprimir un mensaje
+#--------------------------------------
+.macro MESSAGE(%msg)
+	.data
+message:  .string %msg
+	.text
+		la a0, message
+		jal puts
+.end_macro
 
 #-----------------------------------------
 #-- Comparar que dos cadenas son iguales
@@ -66,10 +76,38 @@
 #-- El valor derecho es el valor esperado. Es una
 #--   constante
 #----------------------------------------------------
-.macro ASSERT_EQUAL(%val1, %val2)
-	mv a0, %val1
-	li a1, %val2
+.macro ASSERT_EQUAL(%reg1, %val)
+	mv a0, %reg1
+	li a1, %val
 	jal assert_equal
+.end_macro
+
+#---------------------------------------------------------
+#-- Comparar dos registros. Asegurarse que son iguales
+#---------------------------------------------------------
+.macro ASSERT_EQUAL_REGS(%reg1, %reg2)
+	mv a0, %reg1
+	mv a1, %reg2
+	jal assert_equal
+.end_macro
+
+#------------------------------------------------------------
+#-- Almacenar el valor del puntero de pila, para comprobar
+#-- despues si su valor ha cambiado o no 
+#------------------------------------------------------------
+.macro CHECK_SP_BEGIN(%off)
+	#-- Guardar el puntero de pila
+	sw sp, %off(sp)
+.end_macro
+
+#------------------------------------------------
+#-- Comprobar que el valor del SP es el correcto
+#------------------------------------------------
+.macro CHECK_SP_END(%off)
+	MESSAGE("  *** Registro SP\n")
+	TEST_NAME("sp")
+	lw t0, %off(sp)
+	ASSERT_EQUAL_REGS(t0, sp)
 .end_macro
 
 #---------------------------------------------------------
@@ -94,6 +132,9 @@
 #-- Comprobar que los registros estáticos no han cambiado
 #------------------------------------------------------------
 .macro CHECK_STATICS_REGS_END
+
+	MESSAGE("  *** Registros estaticos\n")
+
 	TEST_NAME("s0")
 	ASSERT_EQUAL(s0, T_s0)
 
@@ -131,7 +172,7 @@
 
 	TEST_NAME("s11")
 	ASSERT_EQUAL(s11, T_s11)
-
-
 .end_macro
+
+
 
