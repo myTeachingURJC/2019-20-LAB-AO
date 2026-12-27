@@ -5,12 +5,9 @@
 	.include "stack.h"
 	.include "bcd.h"
 
-	.data
-buffer_bcd:  .space MAX_BCD_BUFFER
-
 	.text
 
-#------------ BCD_to_ascii(dig) --------------------------------------
+#------------ BCD_to_ascii(dig) -------------------------------------
 BCD_to_ascii:
 	#-----------------------------------------------------------------------
 	#-- BCD_to_ASCII(dig): Convertir un digito BCD a su representacion ASCII
@@ -51,10 +48,11 @@ BCD_to_ascii:
 
 #--------------------------------------------------------------------
 
-#------------ unpackedBCD_to_string(buffer_str, buffer_bcd) ----------
+#------------ unpackedBCD_to_string(buffer_str, buffer_bcd) ---------
 unpackedBCD_to_string:
 	#-----------------------------------------------------------------------
-	#-- unpackedBCD_to_string(buffer_str, buffer_bcd)
+	#-- unpackedBCD_to_string(buffer_str, buffer_bcd): Convertir un numero
+	#-      BCD desempaquetado en una cadenas de caracteres ASCII
 	#--
 	#-- ENTRADA:
 	#--   -a0 (buffer_str): Puntero al buffer donde escribir el numero
@@ -113,10 +111,11 @@ unpackedBCD_to_string:
 	ret
 #--------------------------------------------------------------------
 
-#------------ unpackedBCD_skip_leading_0s() -------------------------
+#------------ unpackedBCD_skip_leading_0s(buffer_bdd) ---------------
 unpackedBCD_skip_leading_0s:
     #--------------------------------------------------
-    #-- unpackedBCD_skip_leading_0s(buffer_bcd)
+    #-- unpackedBCD_skip_leading_0s(buffer_bcd): Saltar todos los 0s
+	#--   a la izquierda de un BCD desempaquetado
     #--
     #-- ENTRADAS:
     #--   -a0: Puntero al numero BCD desempaquetado
@@ -159,7 +158,7 @@ unpackedBCD_skip_leading_0s:
 	ret
 #--------------------------------------------------------------------
 	
-#------------ u32_to_unpackedBCD() ----------------------------------
+#------------ u32_to_unpackedBCD(buffer_bcd, size, num, base) -------
 u32_to_unpackedBCD:
 	#----------------------------------------------------
 	#-- u32_to_unpackedBCD(buffer_bcd, size, num, base)
