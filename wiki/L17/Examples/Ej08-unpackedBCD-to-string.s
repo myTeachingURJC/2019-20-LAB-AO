@@ -1,4 +1,6 @@
 #-- Ejemplo de prueba de la funcion unpackedBCD-to-string()
+#-- Definir dos numeros en BCD desempaquetado, concatenarlos e imprimirlos
+#-- en la consola
 
 	.include "so.h"
 	.include "bcd.h"
