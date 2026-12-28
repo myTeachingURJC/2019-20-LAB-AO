@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="211.78256mm"
+   width="237.60678mm"
    height="96.096382mm"
-   viewBox="0 0 211.78257 96.096382"
+   viewBox="0 0 237.60679 96.096382"
    version="1.1"
    id="svg1"
    inkscape:version="1.4.4 (345c5f2b13, 2026-10-01)"
@@ -23,15 +23,15 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="0.69753788"
-     inkscape:cx="452.30519"
-     inkscape:cy="347.65137"
+     inkscape:zoom="0.98646753"
+     inkscape:cx="410.04898"
+     inkscape:cy="357.33563"
      inkscape:window-width="1866"
      inkscape:window-height="1011"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="layer2"
      showgrid="false"
      showguides="true" />
   <defs
@@ -79,12 +79,11 @@
      inkscape:groupmode="layer"
      id="layer2"
      inkscape:label="back"
-     transform="translate(50.980137,15.556349)"
-     sodipodi:insensitive="true">
+     transform="translate(50.980137,15.556349)">
     <rect
-       style="fill:#ffffff;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       style="fill:#ffffff;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
        id="rect9"
-       width="211.78256"
+       width="237.60678"
        height="96.096382"
        x="-50.980137"
        y="-15.556349" />
@@ -271,7 +270,7 @@
        y="27.822145" />
     <path
        style="fill:none;stroke:#008000;stroke-width:0.529167;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#marker14)"
-       d="m 58.056014,54.351606 -12.951312,0 V 40.343432"
+       d="M 58.056014,54.351606 H 45.104702 V 40.343432"
        id="path13"
        sodipodi:nodetypes="ccc" />
     <text
@@ -335,5 +334,20 @@
            id="path27" />
       </g>
     </g>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="116.67238"
+       y="35.911945"
+       id="text29"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#000000;stroke-width:0.264582"
+         x="116.67238"
+         y="35.911945"
+         id="tspan29">Final del número</tspan></text>
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.529167;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
+       d="M 114.73564,33.077087 H 101.78661"
+       id="path30" />
   </g>
 </svg>
