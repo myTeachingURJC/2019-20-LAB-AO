@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="211.78256mm"
+   height="96.096382mm"
+   viewBox="0 0 211.78257 96.096382"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (345c5f2b13, 2026-10-01)"
+   sodipodi:docname="bcd-03-eliminar-0s-iniciales.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.69753788"
+     inkscape:cx="452.30519"
+     inkscape:cy="347.65137"
+     inkscape:window-width="1866"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     showguides="true" />
+  <defs
+     id="defs1">
+    <marker
+       style="overflow:visible"
+       id="marker14"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path14" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Triangle"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135" />
+    </marker>
+  </defs>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="back"
+     transform="translate(50.980137,15.556349)"
+     sodipodi:insensitive="true">
+    <rect
+       style="fill:#ffffff;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect9"
+       width="211.78256"
+       height="96.096382"
+       x="-50.980137"
+       y="-15.556349" />
+  </g>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(50.980137,15.556349)">
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="-24.450802"
+       y="9.1523161"
+       id="text10"><tspan
+         sodipodi:role="line"
+         id="tspan10"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';fill:#000000;stroke-width:0.264582"
+         x="-24.450802"
+         y="9.1523161">Número BCD desempaquetado, en memoria</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="-34.057098"
+       y="61.316914"
+       id="text18"><tspan
+         sodipodi:role="line"
+         id="tspan18"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#000000;stroke-width:0.264582"
+         x="-34.057098"
+         y="61.316914">Puntero al comienzo</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#000000;stroke-width:0.264582"
+         x="-34.057098"
+         y="71.706429"
+         id="tspan2">del número</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#000080;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="-5.47893"
+       y="35.648491"
+       id="text66"><tspan
+         sodipodi:role="line"
+         id="tspan66"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#000080;stroke-width:0.264582"
+         x="-5.47893"
+         y="35.648491">0</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect1"
+       width="12.136635"
+       height="10.509884"
+       x="-9.4545059"
+       y="27.822145" />
+    <path
+       style="fill:#000000;stroke:#000080;stroke-width:0.529167;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
+       d="M -3.3861889,53.068127 V 40.119096"
+       id="path2" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#0000ff;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="6.6577048"
+       y="35.648491"
+       id="text3"><tspan
+         sodipodi:role="line"
+         id="tspan3"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#0000ff;stroke-width:0.264582"
+         x="6.6577048"
+         y="35.648491">0</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect3"
+       width="12.136635"
+       height="10.509884"
+       x="2.6821289"
+       y="27.822145" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#0000ff;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="18.79434"
+       y="35.648491"
+       id="text4"><tspan
+         sodipodi:role="line"
+         id="tspan4"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#0000ff;stroke-width:0.264582"
+         x="18.79434"
+         y="35.648491">0</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect4"
+       width="12.136635"
+       height="10.509884"
+       x="14.818764"
+       y="27.822145" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#0000ff;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="30.930975"
+       y="35.648491"
+       id="text5"><tspan
+         sodipodi:role="line"
+         id="tspan5"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#0000ff;stroke-width:0.264582"
+         x="30.930975"
+         y="35.648491">0</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect5"
+       width="12.136635"
+       height="10.509884"
+       x="26.955399"
+       y="27.822145" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#008000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="43.067612"
+       y="35.648491"
+       id="text6"><tspan
+         sodipodi:role="line"
+         id="tspan6"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#008000;stroke-width:0.264582"
+         x="43.067612"
+         y="35.648491">2</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect6"
+       width="12.136635"
+       height="10.509884"
+       x="39.092033"
+       y="27.822145" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#008000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="55.204247"
+       y="35.648491"
+       id="text7"><tspan
+         sodipodi:role="line"
+         id="tspan7"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#008000;stroke-width:0.264582"
+         x="55.204247"
+         y="35.648491">0</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect7"
+       width="12.136635"
+       height="10.509884"
+       x="51.228668"
+       y="27.822145" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#008000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="67.340881"
+       y="35.648491"
+       id="text8"><tspan
+         sodipodi:role="line"
+         id="tspan8"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#008000;stroke-width:0.264582"
+         x="67.340881"
+         y="35.648491">2</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect8"
+       width="12.136635"
+       height="10.509884"
+       x="63.365303"
+       y="27.822145" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#008000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="79.477516"
+       y="35.648491"
+       id="text13"><tspan
+         sodipodi:role="line"
+         id="tspan13"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#008000;stroke-width:0.264582"
+         x="79.477516"
+         y="35.648491">6</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect13"
+       width="12.136635"
+       height="10.509884"
+       x="75.501938"
+       y="27.822145" />
+    <path
+       style="fill:none;stroke:#008000;stroke-width:0.529167;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#marker14)"
+       d="m 58.056014,54.351606 -12.951312,0 V 40.343432"
+       id="path13"
+       sodipodi:nodetypes="ccc" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="61.538067"
+       y="56.714939"
+       id="text15"><tspan
+         sodipodi:role="line"
+         id="tspan14"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#000000;stroke-width:0.264582"
+         x="61.538067"
+         y="56.714939">Puntero al primer</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#000000;stroke-width:0.264582"
+         x="61.538067"
+         y="67.104454"
+         id="tspan15">dígito distinto de 0</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.41933px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#ff0000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="88.852264"
+       y="34.608387"
+       id="text17"><tspan
+         sodipodi:role="line"
+         id="tspan17"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#ff0000;stroke-width:0.264582"
+         x="88.852264"
+         y="34.608387">0x10</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       id="rect17"
+       width="12.136635"
+       height="10.509884"
+       x="87.638573"
+       y="27.822145" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:7.42108px;line-height:1.4;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Bold';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:0.264582;stroke-linecap:square;stroke-linejoin:round"
+       x="0.99172211"
+       y="22.295359"
+       id="text21"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;fill:#000000;stroke-width:0.264582"
+         x="0.99172211"
+         y="22.295359"
+         id="tspan21">Byte</tspan></text>
+    <g
+       id="g27"
+       style="fill:none;stroke:#000000">
+      <g
+         id="g28"
+         transform="translate(0,-0.43584599)">
+        <path
+           style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+           d="m 2.6821275,27.156558 0.5620464,-0.562047 h 4.6651877 l 0.8410841,-1.13793"
+           id="path26" />
+        <path
+           style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+           d="M 14.818764,27.156558 14.256718,26.594511 H 9.5915298 l -0.8410841,-1.13793"
+           id="path27" />
+      </g>
+    </g>
+  </g>
+</svg>

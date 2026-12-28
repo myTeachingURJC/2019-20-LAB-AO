@@ -1,4 +1,5 @@
 #-- Ejemplo de prueba de la funcion unpackedBCD-skip-leading-0s()
+#-- Imprimir 3 numeros BCD desempaquetados sin los 0s de la izquierda
 
 	.include "so.h"
 	.include "bcd.h"
@@ -14,7 +15,7 @@ bcd2:  .byte 0, 0, 0, 0, 4, 5, UNPACKED_BCD_END
 bcd3:  .byte 0xC, 0xA, 0xF, 0xE, UNPACKED_BCD_END
 
 
-       #-- Cadena donde imprimir los numeros
+    #-- Cadena donde imprimir los numeros
 buffer_str:  .space MAX_STR
 	
 	.text

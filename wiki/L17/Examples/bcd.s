@@ -111,7 +111,7 @@ unpackedBCD_to_string:
 	ret
 #--------------------------------------------------------------------
 
-#------------ unpackedBCD_skip_leading_0s(buffer_bdd) ---------------
+#------------ unpackedBCD_skip_leading_0s(buffer_bcd) ---------------
 unpackedBCD_skip_leading_0s:
     #--------------------------------------------------
     #-- unpackedBCD_skip_leading_0s(buffer_bcd): Saltar todos los 0s
