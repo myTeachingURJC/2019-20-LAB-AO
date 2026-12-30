@@ -220,11 +220,11 @@ u32_to_unpackedBCD:
 	
 	#-- a0 contiene el nuevo numero: num = num / base
 	
-	#-- 5. Escribir el didigto actual
+	#-- 5. Escribir el digito actual
 	#-- El digito esta en a1
 	sb a1, 0(s0)
 	
-	#-- Repetir mientra num > 0
+	#-- 6. Repetir mientra num > 0
 	bgt a0,zero, u32_to_unpackedBCD_loop
 	
  u32_to_unpackedBCD_next:
@@ -312,7 +312,7 @@ BCD_get_digit_size:
 BCD_get_max_digits:
   #-----------------------------------------------------------------------
   #-- BCD_get_max_digits(base): 
-  #--    Obtener el numero maximo de digitos para utilizar en un 
+  #--    Obtener el numero maximo de digitos para representar un 
   #--    numero de 32 bits en la base dada
   #-- 
   #-- ENTRADA:

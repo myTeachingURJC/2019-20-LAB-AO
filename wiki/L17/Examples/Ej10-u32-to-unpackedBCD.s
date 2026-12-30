@@ -1,4 +1,8 @@
 #-- Ejemplo de prueba de la funcion u32-to-unpackedBCD()
+#-- Imprimir tres números en la consola: 
+#-- 2026 en decimal
+#-- 0xAA (en binario)
+#-- 0xCAFEBACA en hexadecimal
 
 	.include "so.h"
 	.include "bcd.h"
