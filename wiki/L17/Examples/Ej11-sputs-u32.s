@@ -1,4 +1,5 @@
 #-- Ejemplo de prueba de la funcion sputs-u32()
+#-- Imprimir 4 números separados por el caracter '-'
 
 	.include "so.h"
 	.include "stdio.h"
