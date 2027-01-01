@@ -1,4 +1,5 @@
 #-- Ejemplo de prueba de la funcion sputs-hex32()
+#-- Imprimir 5 numeros hexadecimales
 
 	.include "so.h"
 	.include "stdio.h"
@@ -38,6 +39,7 @@ buffer_str: .space MAX_STR
 	
 	SPUTS_CHARI('-')
 	
+	#-- Quinto numero
 	li a1, 0xBEBECAFE
 	jal sputs_hex32
 	
