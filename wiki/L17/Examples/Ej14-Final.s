@@ -15,6 +15,9 @@ msg4:  .string "* Bin: "
 
     .text
 
+	#-- Configurar la consola
+	jal io_init
+
 	#-- Imprimir numero en hexadecimal
 	la a0, msg2
 	jal puts
