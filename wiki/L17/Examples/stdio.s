@@ -1,10 +1,14 @@
 	.include "stack.h"
     .include "bcd.h"
+    .include "stdio.h"
 
 	.data
 
 	#-- Buffer para numero bcd desempaquetado
-buffer_bcd: .space MAX_BCD_BUFFER	
+buffer_bcd: .space MAX_BCD_BUFFER
+
+	#-- Buffer para numero impreso en la memoria (Cadena)
+buffer_str: .space MAX_STR_BUFFER
 
 	.text
 
@@ -879,6 +883,128 @@ sputs_num_base:
 	ret
 #-------------------------------------------------------------
 
+#----------------------------------------------------------
+# --- Funciones que imprimen directamente en la consola
+#----------------------------------------------------------
+
+#------------ puts_u32(num) ------------------
+puts_u32:
+	#-----------------------------------------------------------------------
+	#-- puts_u32(num): Imprimir un numero entero de 32 bits 
+	#--     en base decimal
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Numero a imprimir
+	#--
+	#-- SALIDAS: 
+	#--   -Ninguna
+	#-----------------------------------------------------------------------
+	.global puts_u32
+
+	STACK16
+
+	#-- Imprimir en el buffer primer
+	mv a1, a0
+	la a0, buffer_str
+	jal sputs_u32
+
+	#-- Imprimir el buffer en la consola
+	la a0, buffer_str
+	jal puts
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
+
+
+#------------ puts_hex32(num) ------------------
+puts_hex32:
+	#-----------------------------------------------------------------------
+	#-- puts_hex32(num): Imprimir un numero entero de 32 bits 
+	#--     en base hexadecimal
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Numero a imprimir
+	#--
+	#-- SALIDAS: 
+	#--   -Ninguna
+	#-----------------------------------------------------------------------
+	.global puts_hex32
+
+	STACK16
+
+	#-- Imprimir en el buffer primer
+	mv a1, a0
+	la a0, buffer_str
+	jal sputs_hex32
+
+	#-- Imprimir el buffer en la consola
+	la a0, buffer_str
+	jal puts
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
+
+
+#------------ puts_oct32(num) ------------------
+puts_oct32:
+	#-----------------------------------------------------------------------
+	#-- puts_oct32(num): Imprimir un numero entero de 32 bits 
+	#--     en base octal
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Numero a imprimir
+	#--
+	#-- SALIDAS: 
+	#--   -Ninguna
+	#-----------------------------------------------------------------------
+	.global puts_oct32
+
+	STACK16
+
+	#-- Imprimir en el buffer primer
+	mv a1, a0
+	la a0, buffer_str
+	jal sputs_oct32
+
+	#-- Imprimir el buffer en la consola
+	la a0, buffer_str
+	jal puts
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
+
+
+#------------ puts_bin32(num) ------------------
+puts_bin32:
+	#-----------------------------------------------------------------------
+	#-- puts_bin32(num): Imprimir un numero entero de 32 bits 
+	#--     en base binaria
+	#--
+	#-- ENTRADAS:
+	#--   -a0: Numero a imprimir
+	#--
+	#-- SALIDAS: 
+	#--   -Ninguna
+	#-----------------------------------------------------------------------
+	.global puts_bin32
+
+	STACK16
+
+	#-- Imprimir en el buffer primer
+	mv a1, a0
+	la a0, buffer_str
+	jal sputs_bin32
+
+	#-- Imprimir el buffer en la consola
+	la a0, buffer_str
+	jal puts
+
+	UNSTACK16
+	ret
+#-------------------------------------------------------------
 
 
 

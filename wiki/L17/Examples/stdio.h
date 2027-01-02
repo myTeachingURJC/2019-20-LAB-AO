@@ -3,6 +3,9 @@
 #-- LA BIBLIOTECA STDIO
 #----------------------------------
 
+  #-- Tamaño máximo del buffer para imprimir en memoria
+  .eqv MAX_STR_BUFFER 255
+
 #------------------------ PUTS ---------------------------
 #------------------------------------------------
 #-- Imprimir cadena cuya direccion esta indicada
